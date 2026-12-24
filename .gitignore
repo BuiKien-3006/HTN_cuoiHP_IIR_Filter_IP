@@ -1,0 +1,65 @@
+# ==============================================================================
+# .gitignore cho du an Vivado 2025.2 / Vitis 2025.2 (Arty A7-35T - iir_ip)
+# Loc bo cac thu muc cache, build tam va file trung gian, giu nguyen ma nguon,
+# Block Design, bitstream, XSA, bao cao phan cung va bao cao LaTeX.
+# ==============================================================================
+
+# --- Vivado cache, simulation, hardware & generated outputs ---
+.Xil/
+.rigel_lopper/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.dcp
+*.bin
+*.pdi
+*.ltx
+*.tmp
+*.bak
+
+# Giu lai duy nhat design_1_wrapper.v trong thu muc *.gen
+arty_iir_sys.gen/*
+!arty_iir_sys.gen/sources_1/
+arty_iir_sys.gen/sources_1/*
+!arty_iir_sys.gen/sources_1/bd/
+arty_iir_sys.gen/sources_1/bd/*
+!arty_iir_sys.gen/sources_1/bd/design_1/
+arty_iir_sys.gen/sources_1/bd/design_1/*
+!arty_iir_sys.gen/sources_1/bd/design_1/hdl/
+arty_iir_sys.gen/sources_1/bd/design_1/hdl/*
+!arty_iir_sys.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+
+# Trong thu muc *.runs chi giu lai bitstream va cac bao cao chinh (Utilization, Timing, IO, DRC)
+arty_iir_sys.runs/*
+!arty_iir_sys.runs/impl_1/
+arty_iir_sys.runs/impl_1/*
+!arty_iir_sys.runs/impl_1/design_1_wrapper.bit
+!arty_iir_sys.runs/impl_1/design_1_wrapper_utilization_placed.rpt
+!arty_iir_sys.runs/impl_1/design_1_wrapper_timing_summary_routed.rpt
+!arty_iir_sys.runs/impl_1/design_1_wrapper_io_placed.rpt
+!arty_iir_sys.runs/impl_1/design_1_wrapper_drc_routed.rpt
+!arty_iir_sys.runs/design_1_iir_ip_0_0_synth_1/
+arty_iir_sys.runs/design_1_iir_ip_0_0_synth_1/*
+!arty_iir_sys.runs/design_1_iir_ip_0_0_synth_1/design_1_iir_ip_0_0_utilization_synth.rpt
+
+# --- Vitis workspace, platform export & build artifacts ---
+_ide/
+arty_iir_plat/
+iir_app/build/
+iir_app/_ide/
+iir_app/src/.cache/
+iir_app/src/compile_commands.json
+*.o
+*.d
+*.elf
+*.lock
+.vitisWorkspace.json
+
+# --- File nen tam cho Overleaf ---
+bao_cao_latex_overleaf.zip
