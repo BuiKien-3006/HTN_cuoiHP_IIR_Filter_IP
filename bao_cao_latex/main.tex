@@ -1545,6 +1545,7 @@ Bảng~\ref{tab:kit_verify} và Bảng~\ref{tab:sim_vs_hw} đối chiếu trực
   \item \textbf{Thiết kế lõi RTL tối ưu, không tràn số và không dùng DSP:} Sử dụng định dạng dấu phẩy tĩnh \texttt{Q16.16} mở rộng đường tính toán lên 33-bit \texttt{Q17.16} và thay thế hoàn toàn phép nhân bằng bộ dịch phải số học theo $k$. Riêng khối \texttt{iir\_ip\_0} chỉ chiếm \textbf{162 LUTs (0.78\%)}, \textbf{110 Flip-Flops (0.26\%)}, \textbf{0 DSP48E1} và \textbf{0 Latch}.
   \item \textbf{Hiệu năng định thời và công suất ấn tượng:} Toàn hệ thống MicroBlaze SoC đạt chuẩn định thời tuyệt đối ở tần số 100 MHz với $\text{WNS} = +2.121\text{ ns}$ ($f_{\max} \approx 126.92\text{ MHz}$), $\text{WHS} = +0.040\text{ ns}$, 0 lỗi DRC và tổng công suất tiêu thụ chỉ $0.196\text{ W}$ (nhiệt độ tiếp giáp $25.9^\circ\text{C}$).
   \item \textbf{Khớp tuyệt đối giữa mô phỏng và phần cứng thực tế:} Toàn bộ 20 mẫu kiểm thử trên Vivado XSim v2025.2 (\texttt{KET QUA: TAT CA DUNG}) trùng khớp hoàn toàn với bảng dữ liệu thu qua UART \texttt{COM20} trên kit Digilent Arty A7-35T (sai số $\le 2\text{ LSB}$ so với số thực \texttt{float}), thời gian giao tiếp AXI ổn định ở 144--145 chu kỳ và tương tác Switch -- LED vận hành tức thời, chính xác.
+  \item \textbf{Kho lưu trữ mã nguồn:} Toàn bộ mã nguồn phần cứng RTL, dự án Vivado, testbench mô phỏng, mã nguồn Vitis và tài liệu báo cáo được lưu trữ công khai tại: \href{\LinkGitHubRaw}{\texttt{\LinkGitHub}}.
 \end{itemize}
 
 \subsection{Hạn chế và hướng phát triển}
@@ -1588,48 +1589,5 @@ AMD Xilinx, \textit{AXI Timer v2.0 LogiCORE IP Product Guide (PG079)}, 2022.
 Digilent Inc., \textit{Arty A7 Reference Manual (Artix-7 FPGA Development Board)}, Rev. E, 2023.
 
 \end{thebibliography}
-
-% ==============================================================================
-% PHU LUC A: KHO MA NGUON VA HUONG DAN TRIEN KHAI
-% ==============================================================================
-\clearpage
-\appendix
-\section{Hướng dẫn triển khai và kho mã nguồn}
-
-\subsection{Cấu trúc kho lưu trữ GitHub}
-
-Toàn bộ mã nguồn thiết kế phần cứng, khối IP tùy chỉnh, testbench mô phỏng, phần mềm Vitis, tệp cấu hình bitstream và tài liệu báo cáo LaTeX (đã lọc bỏ thư mục cache và tệp trung gian) được lưu trữ công khai tại địa chỉ:
-\begin{center}
-  \href{\LinkGitHubRaw}{\texttt{\LinkGitHub}}
-\end{center}
-
-\begin{lstlisting}[style=consolestyle, caption={Cấu trúc thư mục chính trên kho lưu trữ GitHub \texttt{HTN\_cuoiHP\_IIR\_Filter\_IP}.}]
-HTN_cuoiHP_IIR_Filter_IP/
-|-- README.md                           # Tai lieu gioi thieu du an va anh ket qua
-|-- .gitignore                          # Cau hinh loc cache Vivado/Vitis
-|-- arty_iir_sys.xpr                    # Du an Vivado 2025.2
-|-- design_1_wrapper.xsa                # Goi phan cung xuat sang Vitis
-|-- iir_proj/iir_ip_1_0/                # Khoi IP tuy chinh iir_ip (AXI4-Lite)
-|   |-- component.xml                   # Mo ta dong goi IP-XACT
-|   |-- hdl/
-|   |   |-- iir_ip.v                    # Module dinh iir_ip
-|   |   `-- iir_ip_slave_lite_v1_0_S00_AXI.v  # Loi loc IIR Q16.16 + AXI4-Lite
-|   `-- drivers/iir_ip_v1_0/src/        # Driver C (Makefile, iir_ip.h, selftest)
-|-- arty_iir_sys.srcs/
-|   |-- sources_1/bd/design_1/          # Block Design he thong MicroBlaze
-|   `-- sim_1/new/tb_iir_ip.v           # Testbench mo phong hanh vi XSim
-|-- arty_iir_sys.runs/impl_1/           # Bitstream (.bit) va bao cao STA/Util/IO/DRC
-|-- iir_app/src/main.c                  # Chuong trinh C kiem thu tren Vitis
-`-- bao_cao_latex/                      # Ma nguon bao cao LaTeX va thu muc images/
-\end{lstlisting}
-
-\subsection{Hướng dẫn tái lập mô phỏng và nạp chạy trên phần cứng}
-
-\begin{enumerate}[leftmargin=1.1cm, itemsep=4pt]
-  \item \textbf{Chạy mô phỏng độc lập khối \texttt{iir\_ip} trên Vivado XSim:}
-  Mở dự án \texttt{arty\_iir\_sys.xpr} bằng Vivado 2025.2 $\to$ thêm tệp \texttt{tb\_iir\_ip.v}, \texttt{iir\_ip.v} và \texttt{iir\_ip\_slave\_lite\_v1\_0\_S00\_AXI.v} vào \texttt{sim\_1} $\to$ đặt \texttt{tb\_iir\_ip} làm Top $\to$ chọn \textbf{Run Behavioral Simulation} $\to$ nhấn \textbf{Run All} (\texttt{F3}). Cửa sổ Tcl Console in thông báo \texttt{KET QUA: TAT CA DUNG}.
-  \item \textbf{Nạp bitstream và chạy ứng dụng trên Kit Digilent Arty A7-35T:}
-  Kết nối bo mạch Arty A7-35T với máy tính qua cáp Micro-USB (đảm bảo jumper nguồn \texttt{JP2} ở vị trí \texttt{USB}), mở Vitis Unified IDE 2025.2, tạo Platform từ tệp \texttt{design\_1\_wrapper.xsa} và biên dịch ứng dụng \texttt{iir\_app}. Mở cửa sổ Serial Terminal ứng với cổng COM FTDI ở tốc độ \textbf{9600 baud, 8N1}, chọn \textbf{Run} để nạp \texttt{design\_1\_wrapper.bit} và \texttt{iir\_app.elf}. Sau khi bảng 20 mẫu hoàn tất, gạt 4 công tắc \texttt{SW0..SW3} để quan sát đèn \texttt{LD4..LD7} và nhật ký đổi hệ số $k$ trên Terminal.
-\end{enumerate}
 
 \end{document}
