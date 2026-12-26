@@ -48,7 +48,9 @@ HTN_cuoiHP/
 ├── arty_iir_sys.runs/impl_1/           # Bitstream (.bit) & báo cáo Utilization / Timing / IO / DRC
 ├── design_1_wrapper.xsa                # Gói phần cứng xuất sang Vitis
 ├── iir_app/src/main.c                  # Chương trình kiểm thử C trên Vitis (UART, Timer, GPIO Switch/LED)
-└── bao_cao_latex/                      # Báo cáo đề tài LaTeX (Overleaf) + 4 ảnh thực nghiệm chạy Kit
+├── demo/
+│   └── demo_arty_a7_iir_ip.mp4         # Video demo chạy thực tế trên Kit Arty A7-35T (đã tách tiếng)
+└── bao_cao_latex/                      # Báo cáo đề tài LaTeX (Overleaf) + ảnh Vivado & chạy Kit
     ├── main.tex
     └── images/
 ```
@@ -60,8 +62,17 @@ HTN_cuoiHP/
 - **UART (`COM20`, 9600 baud):** Toàn bộ 20 mẫu thử ($k = 2$, $x[0..14] = +1000$, $x[15..19] = -500$) trùng khớp tới 3 chữ số thập phân so với mô hình tham chiếu `float`; chu kỳ giao tiếp AXI ổn định ở `144–145` clock ($\approx 1.45\,\mu\text{s}$).
 - **Ngoại vi GPIO (`SW3..SW0` $\rightarrow$ `LD7..LD4`):** Thay đổi công tắc gạt cập nhật tức thời hệ số $k$ và hiển thị mã nhị phân chính xác trên 4 LED đơn xanh lá.
 
+### Video Demo chạy thực tế trên Kit Arty A7-35T (đã tách tiếng)
+
+> Nhấn vào ảnh hoặc đường dẫn bên dưới để xem / tải video chạy thực tế nạp từ Vitis xuống Kit Digilent Arty A7-35T (kiểm thử bảng 20 mẫu $k = 2$ qua `COM20` và gạt công tắc `SW0..SW3` đổi hệ số $k$ quan sát trên LED `LD4..LD7`):
+>
+> - **[Xem / Tải Video Demo (`demo/demo_arty_a7_iir_ip.mp4`)](https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP/blob/main/demo/demo_arty_a7_iir_ip.mp4)**
+> - **[Tải trực tiếp tệp MP4 (`raw`)](https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP/raw/main/demo/demo_arty_a7_iir_ip.mp4)**
+
 <p align="center">
-  <img src="bao_cao_latex/images/uart_sw_update.jpg" width="68%" alt="Kết quả UART COM20"/>
+  <a href="https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP/blob/main/demo/demo_arty_a7_iir_ip.mp4">
+    <img src="bao_cao_latex/images/uart_sw_update.jpg" width="68%" alt="Nhấn để xem video demo chạy thực tế trên Kit Arty A7-35T"/>
+  </a>
 </p>
 <p align="center">
   <img src="bao_cao_latex/images/kit_sw_9.jpg" width="38%" alt="Kit Arty A7-35T SW=1001 (k=9)"/>
