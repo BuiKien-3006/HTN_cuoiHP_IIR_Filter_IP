@@ -1,34 +1,39 @@
 % ==============================================================================
 % BAO CAO DE TAI CUOI HOC PHAN - THIET KE HE THONG NHUNG
 % De tai F: Bo loc so IIR bac 1 (iir_ip) giao tiep AXI4-Lite tren Arty A7-35T
-% Trinh bien dich: pdfLaTeX (Overleaf)
+% Trinh bien dich: pdfLaTeX (Overleaf) - Khong dan ma nguon dai trong bao cao
 % ==============================================================================
 
 \documentclass[12pt,a4paper]{article}
 
-% --- Tieng Viet va font Times chuan cho pdfLaTeX ---
+% --- Tieng Viet va font Times chuan (T5 encoding cho pdfLaTeX) ---
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
 \usepackage{tgtermes}
 \usepackage{amsmath,amssymb}
 
-% --- Can le va gian dong ---
-\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.5cm,right=2.0cm,headheight=22pt,headsep=12pt]{geometry}
+% --- Can le va gian dong chuan theo file mau ---
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.0cm,headheight=36pt,headsep=11pt]{geometry}
 \usepackage{setspace}
-\setstretch{1.22}
+\setstretch{1.15}
 \setlength{\parindent}{0.75cm}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{2.5em}
 
 % --- Tranh canh bao font T5/cmtt/b/n khi \texttt nam trong tieu de/chu dam ---
 \let\oldtexttt\texttt
 \renewcommand{\texttt}[1]{\ifmmode\text{\mdseries\oldtexttt{#1}}\else{\mdseries\oldtexttt{#1}}\fi}
 
-% --- Doi ten muc Tai lieu tham khao ---
-\addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}
+% --- Dinh dang ten muc theo dung file mau ---
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh mục hình ảnh}%
+  \renewcommand{\listtablename}{Danh mục bảng}%
+  \renewcommand{\refname}{Tài liệu tham khảo}%
+}
 
-% --- Cac goi trinh bay hinh anh, bang bieu, ma nguon ---
+% --- Cac goi do hoa, bang bieu, danh so theo chuong ---
 \usepackage{graphicx}
 \usepackage{eso-pic}
 \usepackage{float}
@@ -41,63 +46,68 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tocloft}
-\usepackage{listings}
-\usepackage{upquote}
 \usepackage{enumitem}
+\usepackage{xurl}
 \usepackage{hyperref}
 
+% Danh so Hinh va Bang theo Chuong (Hinh 3.1, Bang 1.1, ...)
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
 % ==============================================================================
-% THONG TIN CHUNG
+% THONG TIN CHUNG & MAU SAC
 % ==============================================================================
 \newcommand{\LinkGitHub}{https://github.com/BuiKien-3006/HTN\_cuoiHP\_IIR\_Filter\_IP}
 \newcommand{\LinkGitHubRaw}{https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP}
 
-\definecolor{chapblue}{RGB}{25,65,185}
-\definecolor{tblhead}{RGB}{225,232,245}
-\definecolor{codebg}{RGB}{247,247,247}
-\definecolor{codegreen}{RGB}{0,120,40}
-\definecolor{codegray}{RGB}{115,115,115}
+\definecolor{hvblue}{RGB}{15,65,135}
+\definecolor{hvgreen}{RGB}{15,125,45}
+\definecolor{hvred}{RGB}{180,25,25}
+\definecolor{tblhead}{RGB}{217,226,243}
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=chapblue,
-  urlcolor=chapblue,
-  citecolor=chapblue
+  linkcolor=black,
+  urlcolor=hvblue,
+  citecolor=hvblue
 }
 
-% --- Kieu cot bang can deu ---
+% --- Kieu cot bang can deu trong \textwidth ---
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}m{#1}}
 
-% --- Header & Footer theo dung mau anh Muc luc ---
+% --- Header & Footer chuan giong file mau ---
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{{\small\color{black!80}Báo cáo Thiết kế hệ thống nhúng}}
-\fancyhead[R]{{\small\color{black!80}Học viện Kỹ thuật Mật mã}}
-\fancyfoot[L]{{\small\color{black!80}Bùi Trung Kiên -- DT070228}}
-\fancyfoot[R]{{\small\color{black!80}Trang \thepage}}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{{\small\color{black!85}Báo cáo Thiết kế hệ thống nhúng}}
+\fancyhead[R]{{\small\color{black!85}\begin{tabular}[b]{@{}r@{}}Học viện Kỹ thuật Mật mã\\Thiết kế hệ thống nhúng\end{tabular}}}
+\fancyfoot[L]{{\small\color{black!85}Bùi Trung Kiên -- DT070228}}
+\fancyfoot[R]{{\small\color{black!85}Trang \thepage}}
+\renewcommand{\headrulewidth}{0.45pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% --- Dinh dang Chuong / Muc giong mau Muc luc (Chuong 1. TONG QUAN DE TAI) ---
+% --- Dinh dang Tieu de Chuong / Muc giong file mau ---
 \titleformat{\section}
-  {\normalfont\large\bfseries\color{chapblue}}
+  {\normalfont\Large\bfseries\color{hvblue}}
   {Chương \thesection.}{0.5em}{\MakeUppercase}
-\titlespacing*{\section}{0pt}{4pt}{10pt}
+\titlespacing*{\section}{0pt}{4pt}{11pt}
 
 \titleformat{\subsection}
-  {\normalfont\normalsize\bfseries\color{black!90}}
+  {\normalfont\large\bfseries\color{black!90}}
   {\thesubsection}{0.6em}{}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
 
 \titleformat{\subsubsection}
-  {\normalfont\normalsize\bfseries\itshape\color{black!85}}
+  {\normalfont\normalsize\bfseries\color{black!85}}
   {\thesubsubsection}{0.6em}{}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
 
-% Chinh hien thi trong Muc luc (tocloft) cho khop "Chuong 1. ..."
+% --- Dinh dang Muc luc, Danh muc hinh anh, Danh muc bang (tocloft) ---
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{hvblue}}
+\renewcommand{\cftloftitlefont}{\Large\bfseries\color{hvblue}}
+\renewcommand{\cftlottitlefont}{\Large\bfseries\color{hvblue}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecpresnum}{Chương }
 \renewcommand{\cftsecaftersnum}{.}
@@ -106,78 +116,16 @@
 \setlength{\cftsubsecnumwidth}{1.05cm}
 \setlength{\cftsubsubsecindent}{1.8cm}
 \setlength{\cftsubsubsecnumwidth}{1.25cm}
-\renewcommand{\cftsecfont}{\bfseries\color{chapblue}}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+\renewcommand{\cftsecfont}{\bfseries}
 \renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftfignumwidth}{1.1cm}
+\setlength{\cfttabnumwidth}{1.1cm}
 \tocloftpagestyle{fancy}
 
 \newcommand{\newchapter}[1]{\clearpage\section{#1}}
-
-% --- Dinh dang khung code gon gang ---
-\renewcommand{\lstlistingname}{Đoạn mã}
-
-\lstdefinestyle{verilogstyle}{
-  language=Verilog,
-  backgroundcolor=\color{codebg},
-  frame=single,
-  rulecolor=\color{gray!45},
-  basicstyle=\ttfamily\scriptsize\setstretch{1.02},
-  keywordstyle=\color{chapblue},
-  commentstyle=\color{codegreen},
-  stringstyle=\color{red!65!black},
-  numbers=left,
-  numberstyle=\tiny\color{codegray},
-  numbersep=7pt,
-  breaklines=true,
-  keepspaces=true,
-  columns=flexible,
-  tabsize=4,
-  showstringspaces=false,
-  captionpos=t,
-  xleftmargin=12pt,
-  xrightmargin=3pt,
-  aboveskip=6pt,
-  belowskip=6pt
-}
-
-\lstdefinestyle{cstyle}{
-  language=C,
-  backgroundcolor=\color{codebg},
-  frame=single,
-  rulecolor=\color{gray!45},
-  basicstyle=\ttfamily\scriptsize\setstretch{1.02},
-  keywordstyle=\color{chapblue},
-  commentstyle=\color{codegreen},
-  stringstyle=\color{red!65!black},
-  numbers=left,
-  numberstyle=\tiny\color{codegray},
-  numbersep=7pt,
-  breaklines=true,
-  keepspaces=true,
-  columns=flexible,
-  tabsize=4,
-  showstringspaces=false,
-  captionpos=t,
-  xleftmargin=12pt,
-  xrightmargin=3pt,
-  aboveskip=6pt,
-  belowskip=6pt
-}
-
-\lstdefinestyle{consolestyle}{
-  backgroundcolor=\color{codebg},
-  frame=single,
-  rulecolor=\color{gray!45},
-  basicstyle=\ttfamily\scriptsize\setstretch{1.00},
-  breaklines=true,
-  keepspaces=true,
-  columns=flexible,
-  showstringspaces=false,
-  captionpos=t,
-  xleftmargin=4pt,
-  xrightmargin=4pt,
-  aboveskip=6pt,
-  belowskip=6pt
-}
 
 % --- Macro chen anh an toan ---
 \newcommand{\safeimage}[3]{%
@@ -194,8 +142,8 @@
   }%
 }
 
-\captionsetup{font={small,it},labelfont={small,bf},skip=5pt}
-\renewcommand{\arraystretch}{1.24}
+\captionsetup{font={small},labelfont={small},skip=5pt}
+\renewcommand{\arraystretch}{1.20}
 \setlength{\tabcolsep}{5pt}
 
 \begin{document}
@@ -219,7 +167,7 @@
 \vspace*{0.2cm}
 {\bfseries\fontsize{14}{18}\selectfont HỌC VIỆN KỸ THUẬT MẬT MÃ\par}
 \vspace{4pt}
-{\bfseries\fontsize{14}{18}\selectfont KHOA ĐIỆN TỬ - VI MẠCH\par}
+{\bfseries\fontsize{14}{18}\selectfont KHOA ĐIỆN TỬ -- VI MẠCH\par}
 \vspace{4pt}
 {\bfseries\fontsize{14}{18}\selectfont ----$\square\square$----\par}
 
@@ -255,53 +203,69 @@
 \end{titlepage}
 
 % ==============================================================================
-% MUC LUC (SO LA MA)
+% PHAN MO DAU: MUC LUC, DANH MUC HINH ANH, DANH MUC BANG, LOI MO DAU
 % ==============================================================================
-\pagenumbering{roman}
+\pagenumbering{arabic}
 \setcounter{page}{1}
 
 \tableofcontents
 \clearpage
 
-% ==============================================================================
-% NOI DUNG CHINH (SO A RAP)
-% ==============================================================================
-\pagenumbering{arabic}
-\setcounter{page}{1}
+\listoffigures
+\vspace{0.8cm}
+\listoftables
+\clearpage
+
+% --- LOI MO DAU ---
+\phantomsection
+\addcontentsline{toc}{section}{Lời mở đầu}
+\begin{center}
+  {\Large\bfseries Lời mở đầu}
+\end{center}
+\vspace{0.4cm}
+
+Trong quá trình thực hiện học phần Thiết kế hệ thống nhúng với đề tài ``Thiết kế khối IP bộ lọc số IIR bậc 1 (\texttt{iir\_ip}) giao tiếp AXI4-Lite trên Arty A7-35T'', em có dịp ôn lại và áp dụng trực tiếp các kiến thức về thiết kế mạch số kết hợp vi xử lý nhúng trên FPGA, từ lúc phân tích số học dấu phẩy tĩnh, viết lõi Verilog, đóng gói khối IP ngoại vi, mô phỏng sửa lỗi trên Vivado cho đến xây dựng hệ thống MicroBlaze và nạp chạy thử trên bo mạch thật.
+
+Để hoàn thành bài báo cáo và sản phẩm đúng tiến độ, em xin gửi lời cảm ơn tới Học viện Kỹ thuật Mật mã cùng các thầy cô Khoa Điện tử -- Vi mạch đã giảng dạy và hỗ trợ trong suốt quá trình học tập. Em đặc biệt cảm ơn cô Nguyễn Thanh Ngọc đã nhiệt tình hướng dẫn, góp ý và chỉ ra những điểm cần chỉnh sửa để đề tài được hoàn thiện hơn. Do thời gian và kinh nghiệm làm hệ thống nhúng thực tế còn hạn chế nên bài báo cáo khó tránh khỏi thiếu sót, em rất mong nhận được nhận xét từ cô để rút kinh nghiệm cho các đồ án tiếp theo. Toàn bộ mã nguồn Verilog, khối IP, testbench, chương trình C trên Vitis và video chạy thực tế trên kit đều được em lưu tại \url{https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP}.
+
+\vspace{1.0cm}
+\begin{flushright}
+  \textit{Hà Nội, ngày 28 tháng 12 năm 2026}
+\end{flushright}
 
 % ==============================================================================
 % CHUONG 1: TONG QUAN DE TAI
 % ==============================================================================
-\section{TỔNG QUAN ĐỀ TÀI}
+\newchapter{TỔNG QUAN ĐỀ TÀI}
 
 \subsection{Đặt vấn đề}
 
-Khi làm việc với tín hiệu đo từ cảm biến hoặc tín hiệu số có nhiễu, bài toán quen thuộc nhất là làm mượt tín hiệu trước khi đem đi xử lý hoặc hiển thị. Trong các loại bộ lọc số thông thấp, bộ lọc IIR bậc 1 (còn gọi là lọc trung bình trượt hàm mũ) được dùng rất phổ biến vì công thức đơn giản và chỉ cần nhớ đúng một giá trị đầu ra trước đó $y[n-1]$ thay vì phải lưu cả một mảng mẫu dài như bộ lọc FIR.
+Khi làm việc với các hệ thống đo lường, điều khiển hay thu thập dữ liệu từ cảm biến, tín hiệu đầu vào thường bị lẫn nhiễu tần số cao. Để làm mượt tín hiệu trước khi đưa vào các bước xử lý tiếp theo, bộ lọc thông thấp IIR bậc 1 (còn gọi là lọc trung bình trượt hàm mũ) được dùng rất phổ biến nhờ công thức ngắn gọn và chỉ cần lưu lại đúng một giá trị ngõ ra ở bước trước $y[n-1]$, thay vì phải giữ cả một mảng mẫu dài như bộ lọc FIR.
 
-Phương trình sai phân của bộ lọc có dạng:
+Phương trình sai phân của bộ lọc IIR bậc 1 có dạng:
 \begin{equation}
   y[n] = y[n-1] + \alpha\,(x[n] - y[n-1]), \qquad \alpha = 2^{-k}
-  \label{eq:iir_basic}
+  \label{eq:ch1_iir}
 \end{equation}
 
-Nếu chạy phép tính này bằng số thực \texttt{float} trực tiếp trên vi xử lý mềm MicroBlaze không có khối FPU, CPU phải mô phỏng phép nhân chia số thực bằng phần mềm nên tốn khá nhiều chu kỳ. Khi chọn hệ số $\alpha = 2^{-k}$ và đưa xuống phần cứng FPGA, phép nhân được thay bằng phép dịch phải số học theo bit, không cần dùng tới khối nhân DSP trên chip mà vẫn tính xong mỗi mẫu trong một chu kỳ clock.
+Nếu chạy phép lọc này bằng phần mềm với kiểu số thực \texttt{float} trực tiếp trên vi xử lý mềm MicroBlaze cấu hình cơ bản (không có khối tính toán dấu phẩy động FPU), CPU phải mô phỏng các phép nhân chia số thực qua nhiều lệnh nên khá chậm khi tốc độ lấy mẫu tăng cao. Ngược lại, khi đưa phép lọc xuống phần cứng FPGA dưới dạng một khối IP riêng và chọn hệ số làm trơn ở dạng lũy thừa âm của 2 ($\alpha = 2^{-k}$), phép nhân số thực phức tạp được thay hẳn bằng phép dịch phải số học theo bit. Cách làm này vừa không cần dùng tới khối nhân DSP48E1 trên chip, vừa hoàn thành phép tính chỉ trong một chu kỳ xung nhịp.
 
-Trong đề tài này, em thực hiện thiết kế khối IP bộ lọc số IIR bậc 1 (\texttt{iir\_ip}) giao tiếp chuẩn AXI4-Lite, ghép vào hệ thống MicroBlaze trên kit Digilent Arty A7-35T, sau đó mô phỏng kiểm tra trên Vivado và chạy thực nghiệm trên mạch thật.
+Trong đề tài này, em xây dựng trọn vẹn khối IP lọc số IIR bậc 1 (\texttt{iir\_ip}) giao tiếp qua bus AXI4-Lite, tích hợp vào hệ thống vi xử lý mềm MicroBlaze trên kit Digilent Arty A7-35T, sau đó mô phỏng kiểm chứng trên Vivado Simulator và kiểm thử thực tế trên bo mạch.
 
 \subsection{Mục tiêu và yêu cầu}
 
-Đề tài hướng tới các yêu cầu cụ thể sau:
+Để sản phẩm hoàn chỉnh cả về mặt thiết kế, mô phỏng lẫn chạy trên phần cứng thật, em đặt ra các yêu cầu cụ thể cho đề tài như sau:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-  \item Thiết kế lõi bộ lọc IIR bậc 1 bằng Verilog theo công thức~\eqref{eq:iir_basic} với $k \in \{0, 1, \dots, 15\}$, biểu diễn trạng thái ở định dạng dấu phẩy tĩnh \texttt{Q16.16} và đảm bảo không bị tràn khi tính hiệu $(x - y)$.
-  \item Đóng gói lõi thành khối IP ngoại vi AXI4-Lite Slave (\texttt{iir\_ip}) gồm 4 thanh ghi 32-bit để ghi mẫu vào, cấu hình hệ số $k$, xóa mềm trạng thái và đọc kết quả lọc.
-  \item Viết testbench mô phỏng trên Vivado XSim để kiểm tra bắt tay AXI4-Lite và độ chính xác của bộ lọc trước khi tạo bitstream.
-  \item Tích hợp khối \texttt{iir\_ip} vào hệ thống nhúng MicroBlaze (100 MHz) cùng GPIO (4 công tắc gạt \texttt{SW0..SW3}, 4 LED \texttt{LD4..LD7}), AXI Timer và AXI Uartlite.
-  \item Viết chương trình C trên Vitis để so sánh trực tiếp kết quả phần cứng với phép tính \texttt{float} trên CPU qua cổng UART, đo số chu kỳ giao tiếp AXI và thay đổi hệ số $k$ trực tiếp bằng công tắc gạt trên kit.
+  \item Thiết kế lõi bộ lọc IIR bậc 1 bằng Verilog thực hiện đúng công thức $y[n] = y[n-1] + 2^{-k}(x[n] - y[n-1])$ với hệ số dịch $k \in \{0, 1, \dots, 15\}$, lưu trạng thái nội bộ ở định dạng dấu phẩy tĩnh có dấu \texttt{Q16.16} và đảm bảo không bị tràn số khi tính hiệu $(x - y)$ trên toàn dải đầu vào 16 bit.
+  \item Đóng gói lõi thành khối IP ngoại vi chuẩn AXI4-Lite Slave (\texttt{iir\_ip}) có 4 thanh ghi 32 bit để CPU ghi mẫu vào, đặt hệ số $k$, xóa mềm trạng thái và đọc kết quả phần nguyên cũng như giá trị đầy đủ \texttt{Q16.16}.
+  \item Viết testbench mô phỏng hành vi trên Vivado Simulator để kiểm tra giao tiếp AXI4-Lite, đáp ứng bậc thang hai chiều ($+1000 \to -500$) và chức năng xóa mềm trước khi đưa vào hệ thống.
+  \item Xây dựng hệ thống nhúng MicroBlaze chạy ở 100 MHz trên kit Arty A7-35T kết nối \texttt{iir\_ip\_0} cùng các ngoại vi AXI GPIO (4 công tắc \texttt{SW0..SW3}, 4 LED \texttt{LD4..LD7}), AXI Timer và AXI Uartlite; tổng hợp đạt Timing MET, 0 lỗi DRC và không dùng khối DSP.
+  \item Viết ứng dụng C trên Vitis để đối chiếu trực tiếp kết quả phần cứng với mô hình tham chiếu \texttt{float} chạy trên CPU qua cổng UART 9600 baud, đo số chu kỳ giao tiếp bus AXI và thay đổi hệ số $k$ trực tiếp bằng 4 công tắc gạt trên kit.
 \end{itemize}
 
 \subsection{Công cụ và thiết bị sử dụng}
 
-Các thiết bị phần cứng và phần mềm dùng trong quá trình làm đề tài được tóm tắt ở Bảng~\ref{tab:tools}.
+Phần cứng chính của đề tài là bo mạch Digilent Arty A7-35T kết nối trực tiếp với máy tính qua một sợi cáp Micro-USB duy nhất (vừa cấp nguồn, nạp cấu hình FPGA qua JTAG, vừa truyền dữ liệu UART về Terminal). Toàn bộ phần thiết kế RTL, đóng gói IP, ghép Block Design, mô phỏng và tạo bitstream được em thực hiện trên AMD Vivado 2025.2, còn phần lập trình nhúng cho MicroBlaze thực hiện trên AMD Vitis Unified IDE 2025.2. Bảng~\ref{tab:tools} tổng hợp các thiết bị và công cụ sử dụng trong bài.
 
 \begin{table}[H]
   \centering
@@ -309,37 +273,57 @@ Các thiết bị phần cứng và phần mềm dùng trong quá trình làm đ
   \begin{tabularx}{\textwidth}{|P{3.6cm}|L|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Hạng mục} & \textbf{Chi tiết sử dụng} \\
+    \textbf{Hạng mục} & \textbf{Thông tin chi tiết} \\
     \hline
-    Kit phát triển FPGA & Digilent Arty A7-35T, chip \texttt{xc7a35ticsg324-1L}, cấp nguồn và nạp qua cáp Micro-USB \\
+    Bo mạch FPGA & Digilent Arty A7-35T dùng chip Artix-7 \texttt{xc7a35ticsg324-1L}, cấp nguồn và nạp trực tiếp qua cáp Micro-USB \\
     \hline
-    Phần mềm phần cứng & AMD Xilinx Vivado 2025.2 (thiết kế RTL, đóng gói IP, Block Design, XSim) \\
+    Ngoại vi trên kit & 4 công tắc gạt \texttt{SW0..SW3}, 4 LED đơn xanh lá \texttt{LD4..LD7}, nút \texttt{CK\_RST} và cầu USB-UART FTDI \\
     \hline
-    Phần mềm nhúng & AMD Xilinx Vitis Unified IDE 2025.2 (viết chương trình C cho MicroBlaze) \\
+    Phần mềm phần cứng & AMD Vivado 2025.2 (viết Verilog, đóng gói IP, chạy mô phỏng XSim, Block Design, tổng hợp, đặt đi dây và tạo bitstream) \\
     \hline
-    Giao tiếp UART & Cổng COM ảo FTDI (\texttt{COM20}), cấu hình 9600 baud, 8N1 \\
+    Phần mềm nhúng & AMD Vitis Unified IDE 2025.2 (tạo Platform từ tệp \texttt{.xsa}, viết ứng dụng C kiểm thử và theo dõi Serial Terminal) \\
     \hline
-    Ngoại vi sử dụng & 4 công tắc gạt \texttt{SW0..SW3}, 4 LED đơn xanh lá \texttt{LD4..LD7}, nút \texttt{CK\_RST} \\
+    Giao tiếp nối tiếp & Cổng COM ảo FTDI (\texttt{COM20}), cấu hình tốc độ 9600 baud, 8 bit dữ liệu, không chẵn lẻ, 1 bit dừng (8N1) \\
     \hline
   \end{tabularx}
-  \caption{Công cụ phần mềm và thiết bị phần cứng sử dụng trong đề tài.}
+  \caption{Tổng hợp thiết bị phần cứng và công cụ phần mềm sử dụng.}
   \label{tab:tools}
 \end{table}
 
 \subsection{Mã nguồn đi kèm}
 
-Toàn bộ dự án Vivado (đã lọc bỏ thư mục cache và file tạm), mã nguồn khối IP, testbench, code Vitis, ảnh chụp thực nghiệm, video chạy kit và file báo cáo được em lưu trên GitHub tại địa chỉ:
-\begin{center}
-  \href{\LinkGitHubRaw}{\texttt{\LinkGitHub}}
-\end{center}
+Toàn bộ mã nguồn Verilog của khối IP, tệp trình điều khiển C, testbench mô phỏng, Block Design Vivado, chương trình kiểm thử Vitis, ảnh chụp thực nghiệm và video chạy thực tế trên kit đều được em lưu công khai trên GitHub tại địa chỉ \url{https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP}~\cite{github_repo}. Kho lưu trữ được chia thành 5 thư mục gọn gàng để tiện tra cứu: \texttt{arty\_iir\_sys.srcs/} lưu toàn bộ dự án Vivado/IP/Vitis và bitstream, \texttt{scripts/} chứa script chạy mô phỏng XSim và kiểm chứng số học bằng Python, \texttt{báo cáo Latex\_PDF/} chứa bản báo cáo, còn \texttt{Ảnh thử nghiệm/} và \texttt{video thực tế/} lưu đầy đủ minh chứng chạy trên bo mạch.
 
-Cấu trúc các thư mục chính trên kho lưu trữ gồm:
-\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
-  \item \texttt{arty\_iir\_sys.srcs/}: chứa tệp dự án \texttt{arty\_iir\_sys.xpr}, Block Design \texttt{bd/design\_1/}, khối IP \texttt{iir\_ip\_1\_0/}, testbench \texttt{sim\_1/tb\_iir\_ip.v}, code C \texttt{vitis\_app/main.c}, file \texttt{.xsa}, bitstream \texttt{.bit} và các báo cáo Vivado.
-  \item \texttt{báo cáo Latex\_PDF/}: mã nguồn LaTeX \texttt{main.tex}, thư mục ảnh và bản PDF báo cáo.
-  \item \texttt{scripts/}: script chạy nhanh mô phỏng XSim (\texttt{run\_sim\_xsim.ps1}) và script Python đối chiếu số học Q16.16 (\texttt{verify\_iir\_q16.py}).
-  \item \texttt{Ảnh thử nghiệm/} và \texttt{video thực tế/}: toàn bộ ảnh chụp Vivado, ảnh chạy kit Arty A7-35T và video thực nghiệm đã tách tiếng.
-\end{itemize}
+Vì toàn bộ code đã có sẵn trên GitHub nên trong báo cáo này em không dán lại các đoạn mã nguồn dài mà chỉ liệt kê tên tệp, số dòng và nhiệm vụ của từng tệp ở Bảng~\ref{tab:filelist} để tập trung trình bày nguyên lý thiết kế và kết quả đo đạc.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|P{4.8cm}|M{1.8cm}|L|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Tên tệp} & \textbf{Số dòng} & \textbf{Nhiệm vụ chính} \\
+    \hline
+    \texttt{iir\_ip.v} & 78 & Module đỉnh của khối IP, khai báo cổng giao tiếp AXI4-Lite \texttt{S00\_AXI} \\
+    \hline
+    \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI.v} & 233 & Máy trạng thái đọc/ghi AXI4-Lite, giải mã 4 thanh ghi và lõi tính toán bộ lọc IIR Q16.16 mở rộng 33 bit \\
+    \hline
+    \texttt{iir\_ip.h} & 84 & Khai báo địa chỉ offset các thanh ghi và macro đọc/ghi thanh ghi cho Vitis \\
+    \hline
+    \texttt{iir\_ip\_selftest.c} & 47 & Hàm tự kiểm tra xóa mềm, đặt $k = 2$ và kiểm tra ngõ ra lọc mẫu $x = 1000 \to 250$ \\
+    \hline
+    \texttt{tb\_iir\_ip.v} & 192 & Testbench mô phỏng giao tiếp AXI4-Lite, kiểm tra 20 mẫu $k = 2$ và xóa mềm sang $k = 3$ \\
+    \hline
+    \texttt{main.c} & 134 & Chương trình C trên MicroBlaze: kiểm thử 20 mẫu qua UART, đo chu kỳ AXI Timer và theo dõi Switch -- LED \\
+    \hline
+    \texttt{run\_sim\_xsim.ps1} & 18 & Script PowerShell chạy nhanh biên dịch và mô phỏng \texttt{tb\_iir\_ip} trên Vivado XSim \\
+    \hline
+    \texttt{verify\_iir\_q16.py} & 22 & Script Python tính đối chiếu bit-chính-xác giữa số học Q16.16 và số thực \texttt{float} \\
+    \hline
+  \end{tabularx}
+  \caption{Danh sách các tệp thiết kế, kiểm thử và tiện ích đi kèm trong kho mã nguồn.}
+  \label{tab:filelist}
+\end{table}
 
 % ==============================================================================
 % CHUONG 2: CO SO LY THUYET
@@ -348,89 +332,137 @@ Cấu trúc các thư mục chính trên kho lưu trữ gồm:
 
 \subsection{Bộ lọc số IIR bậc 1}
 
-\subsubsection{Nguyên lý}
+\subsubsection{Nguyên lý hoạt động và hàm truyền}
 
-Bộ lọc thông thấp IIR bậc 1 tính mẫu ngõ ra hiện tại $y[n]$ bằng cách cộng thêm một phần sai lệch giữa mẫu vào mới $x[n]$ và ngõ ra cũ $y[n-1]$:
+Bộ lọc số đáp ứng xung vô hạn (IIR) bậc 1 tính ngõ ra tại thời điểm $n$ dựa trên ngõ ra ở bước ngay trước đó $y[n-1]$ cộng thêm một tỷ lệ $\alpha$ của phần chênh lệch giữa ngõ vào mới $x[n]$ và $y[n-1]$~\cite{oppenheim}:
 \begin{equation}
   y[n] = y[n-1] + \alpha\,(x[n] - y[n-1]) = (1 - \alpha)\,y[n-1] + \alpha\,x[n]
-  \label{eq:ch2_iir}
+  \label{eq:ch2_diff}
 \end{equation}
 
-Biến đổi $\mathcal{Z}$ hai vế với điều kiện ban đầu $y[-1] = 0$, ta có hàm truyền đạt của bộ lọc~\cite{oppenheim}:
+Biến đổi $\mathcal{Z}$ hai vế của phương trình~\eqref{eq:ch2_diff} với điều kiện ban đầu bằng 0 ($y[-1] = 0$), ta thu được hàm truyền đạt của bộ lọc:
 \begin{equation}
   H(z) = \frac{Y(z)}{X(z)} = \frac{\alpha}{1 - (1 - \alpha)z^{-1}}
   \label{eq:ch2_hz}
 \end{equation}
 
-Với $\alpha = 2^{-k}$ ($k \in \{0, 1, \dots, 15\}$), hệ số $\alpha$ luôn nằm trong khoảng $(0, 1]$. Điểm cực duy nhất của bộ lọc là $z_p = 1 - 2^{-k}$, thỏa mãn $0 \le z_p < 1$ (nằm bên trong vòng tròn đơn vị) nên bộ lọc luôn ổn định với mọi giá trị $k$ mà người dùng chọn.
+Khi chọn $\alpha = 2^{-k}$ với $k$ là số nguyên không âm ($k \in [0, 15]$), điểm cực duy nhất của hàm truyền nằm trên trục thực tại vị trí $z_p = 1 - 2^{-k}$. Do $0 < 2^{-k} \le 1$ nên điểm cực luôn thỏa mãn $0 \le z_p < 1$, tức là nằm hoàn toàn bên trong vòng tròn đơn vị trên mặt phẳng phức. Nhờ vậy bộ lọc luôn nhân quả và ổn định với mọi hệ số $k$ được cấu hình từ bên ngoài, không bao giờ xảy ra hiện tượng dao động hay phân kỳ biên độ.
 
-\subsubsection{Đặc điểm}
+\subsubsection{Đáp ứng bậc thang, đáp ứng tần số và vai trò hệ số \texorpdfstring{$k$}{k}}
 
-Khi đưa tín hiệu bậc thang có biên độ $A$ vào bộ lọc từ trạng thái $y[-1] = 0$, đầu ra tiến dần về $A$ theo đường cong hàm mũ:
+Khi cấp tín hiệu bậc thang có biên độ không đổi $A$ vào bộ lọc từ trạng thái $y[-1] = 0$, giá trị ngõ ra sau $n$ mẫu tăng tiến dần về $A$ theo quy luật hàm mũ:
 \begin{equation}
-  y[n] = A\Big[1 - (1 - 2^{-k})^{n+1}\Big]
+  y[n] = A\Big[1 - (1 - 2^{-k})^{n+1}\Big], \qquad n \ge 0
   \label{eq:ch2_step}
 \end{equation}
 
-Tại tần số một chiều ($z = 1$), độ lợi của bộ lọc bằng đúng $H(1) = 1$, tức là tín hiệu DC đi qua không bị suy hao biên độ. Tần số cắt $-3\text{ dB}$ của bộ lọc xấp xỉ $f_c \approx \frac{f_s}{2\pi \cdot 2^k}$ khi $k \ge 2$. Như vậy, hệ số $k$ quyết định trực tiếp sự đánh đổi giữa độ mịn và tốc độ bám: $k$ càng nhỏ thì ngõ ra bám theo ngõ vào càng nhanh nhưng lọc nhiễu ít; ngược lại $k$ càng lớn thì lọc nhiễu càng mạnh nhưng thời gian hội tụ kéo dài hơn (Bảng~\ref{tab:k_table}).
+Thay $z = 1$ (ứng với thành phần một chiều $\omega = 0$) vào hàm truyền~\eqref{eq:ch2_hz}, độ lợi DC của bộ lọc bằng đúng $H(1) = \alpha / [1 - (1 - \alpha)] = 1$. Điều này có nghĩa là khi tín hiệu đầu vào đứng yên ở một mức biên độ nào đó, ngõ ra của bộ lọc sẽ tiến về đúng mức biên độ đó mà không bị suy hao hay khuếch đại sai.
+
+Trong miền tần số (thay $z = e^{j\omega}$ với $\omega = 2\pi f / f_s$), biên độ đáp ứng tần số giảm dần khi tần số tăng:
+\begin{equation}
+  \big|H(e^{j\omega})\big| = \frac{\alpha}{\sqrt{1 - 2(1 - \alpha)\cos\omega + (1 - \alpha)^2}}
+  \label{eq:ch2_freq}
+\end{equation}
+Tần số cắt $-3\text{ dB}$ của bộ lọc với $k \ge 2$ có thể tính xấp xỉ theo công thức $f_c \approx \frac{f_s}{2\pi \cdot 2^k}$. Bảng~\ref{tab:k_table} tóm tắt mối liên hệ giữa $k$, điểm cực $z_p$, số mẫu cần để đạt 95\% giá trị xác lập và đặc tính lọc tương ứng.
 
 \begin{table}[H]
   \centering
   \small
-  \begin{tabularx}{\textwidth}{|M{1.4cm}|M{2.2cm}|M{2.1cm}|M{2.5cm}|L|}
+  \begin{tabularx}{\textwidth}{|M{1.2cm}|M{2.0cm}|M{1.9cm}|M{2.3cm}|M{2.2cm}|L|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Hệ số $k$} & \textbf{$\alpha = 2^{-k}$} & \textbf{Điểm cực $z_p$} & \textbf{Số mẫu đạt 95\%} & \textbf{Nhận xét đáp ứng} \\
+    \textbf{$k$} & \textbf{$\alpha = 2^{-k}$} & \textbf{Điểm cực $z_p$} & \textbf{Mẫu đạt 95\%} & \textbf{$f_c / f_s$ ($-3$ dB)} & \textbf{Đặc tính hoạt động} \\
     \hline
-    0 & $1.000000$ & $0.000000$ & 1 & Bám ngay lập tức ($y[n] = x[n]$), không lọc \\
+    0 & $1,000000$ & $0,000000$ & 1 & Không giới hạn & Bám tức thời ($y[n] = x[n]$), không lọc \\
     \hline
-    1 & $0.500000$ & $0.500000$ & 5 & Đáp ứng nhanh, làm mượt nhẹ \\
+    1 & $0,500000$ & $0,500000$ & 5 & $0,1150$ & Phản ứng rất nhanh, làm mượt nhẹ \\
     \hline
-    2 & $0.250000$ & $0.750000$ & 11 & Cân bằng giữa tốc độ bám và độ mượt (dùng làm mặc định) \\
+    2 & $0,250000$ & $0,750000$ & 11 & $0,0462$ & Cân bằng giữa tốc độ bám và lọc nhiễu (chọn mặc định) \\
     \hline
-    3 & $0.125000$ & $0.875000$ & 23 & Lọc nhiễu tốt hơn, bám chậm gấp đôi so với $k=2$ \\
+    3 & $0,125000$ & $0,875000$ & 23 & $0,0214$ & Lọc nhiễu tốt hơn, hội tụ chậm gấp đôi $k = 2$ \\
     \hline
-    9 & $0.001953$ & $0.998047$ & 1\,533 & Lọc rất chậm, bám giá trị trung bình dài hạn \\
+    9 & $0,001953$ & $0,998047$ & 1\,533 & $0,00031$ & Băng thông rất hẹp, bám chậm giá trị trung bình \\
     \hline
-    13 & $0.000122$ & $0.999878$ & 24\,541 & Khử nhiễu sâu, gần như chỉ giữ lại thành phần DC \\
+    13 & $0,000122$ & $0,999878$ & 24\,541 & $0,000019$ & Hằng số thời gian lớn, khử nhiễu rất sâu \\
     \hline
   \end{tabularx}
-  \caption{Ảnh hưởng của hệ số dịch $k$ tới tốc độ hội tụ của bộ lọc IIR bậc 1.}
+  \caption{Ảnh hưởng của hệ số dịch $k$ tới điểm cực, tốc độ hội tụ và băng thông bộ lọc.}
   \label{tab:k_table}
 \end{table}
 
-\subsection{Định dạng dấu phẩy tĩnh Q16.16 và mở rộng 33-bit}
+\subsection{Số học dấu phẩy tĩnh Q16.16 và mở rộng 33 bit chống tràn}
 
-Nếu tính thẳng công thức~\eqref{eq:ch2_iir} bằng số nguyên 16-bit, phép dịch phải $(x - y) \ggg k$ sẽ lập tức bị mất hết phần lẻ và về 0 ngay khi $|x - y| < 2^k$. Ví dụ với $k = 3$ và đầu vào bằng 1000, bộ lọc nguyên 16-bit sẽ đứng yên mãi ở 993 chứ không tiến sát lên 1000 được.
+Một vấn đề thực tế dễ gặp khi đưa bộ lọc IIR xuống FPGA là sai số lượng tử hóa khi dùng phép dịch phải. Nếu lưu và tính trực tiếp trên số nguyên 16 bit không có phần lẻ, ngay khi khoảng cách $|x[n] - y[n-1]|$ nhỏ hơn $2^k$ thì kết quả dịch phải $(x - y) \ggg k$ sẽ bị triệt tiêu về 0. Ví dụ với $k = 3$ và đầu vào $x = 1000$, bộ lọc nguyên 16 bit sẽ đứng im mãi ở giá trị 993 (sai lệch tới 7 đơn vị); còn nếu $k = 9$, tín hiệu vào có biên độ dưới 512 sẽ không làm ngõ ra nhúc nhích được.
 
-Vì vậy, trong phần cứng em lưu trạng thái tích lũy \texttt{y\_state} dưới dạng số dấu phẩy tĩnh có dấu 32-bit \textbf{Q16.16}: 16 bit cao \texttt{[31:16]} lưu phần nguyên có dấu trong khoảng $[-32768, +32767]$, còn 16 bit thấp \texttt{[15:0]} lưu phần phân số với độ phân giải $2^{-16} \approx 1.526 \times 10^{-5}$.
-
-Một điểm dễ sai khi làm dấu phẩy tĩnh là phép trừ \texttt{x - y}. Khi đầu vào $x[n]$ và trạng thái cũ $y[n-1]$ trái dấu và biên độ lớn (ví dụ $x = +32767$, $y = -32768$), hiệu $x - y = +65535$ vượt quá giới hạn 32-bit có dấu Q16.16 nên sẽ bị tràn ngược dấu. Cách xử lý đơn giản và chắc chắn là mở rộng dấu cả hai toán hạng thêm 1 bit lên \textbf{33-bit (Q17.16)} trước khi trừ và dịch phải:
-\begin{align}
-  x_{q16} &= \{x[15],\; x[15:0],\; 16\text{'d0}\} \nonumber\\
-  y_{ext} &= \{y_{state}[31],\; y_{state}[31:0]\} \nonumber\\
-  y_{next} &= y_{ext} + \big((x_{q16} - y_{ext}) \ggg k\big)
-  \label{eq:ch2_33bit}
-\end{align}
-Sau khi cộng, vì $y[n]$ luôn nằm giữa $x[n]$ và $y[n-1]$ nên kết quả không bao giờ vượt ra ngoài dải 32-bit, do đó cắt lấy \texttt{y\_next[31:0]} nạp lại vào \texttt{y\_state} hoàn toàn an toàn.
-
-Lưu ý nhỏ về số âm bù 2: khi đọc phần nguyên bằng cách cắt thẳng 16 bit cao \texttt{y\_state[31:16]}, số bù 2 sẽ làm tròn xuống theo hướng âm vô cùng ($\lfloor y \rfloor$). Chẳng hạn với giá trị thực $-29.618$, phần nguyên cắt bit sẽ ra $-30$, trong khi cách in tách dấu trừ và trị tuyệt đối sẽ hiện là $-29.618$. Hiện tượng này sẽ xuất hiện đúng ở hai mẫu cuối khi kiểm thử ở Chương 4.
-
-\subsection{Giao tiếp bus AXI4-Lite}
-
-AXI4-Lite là chuẩn bus ngoại vi rút gọn của ARM dùng để vi xử lý đọc/ghi các thanh ghi 32-bit trong hệ thống SoC trên FPGA~\cite{axi_spec}. Bus không hỗ trợ truyền cụm (mỗi lần truyền 1 từ 32-bit) và chia thành 5 kênh độc lập:
+Để giải quyết triệt để hiện tượng vùng chết này, thanh ghi trạng thái nội bộ \texttt{y\_state} trong mạch được biểu diễn bằng số dấu phẩy tĩnh có dấu 32 bit theo định dạng \textbf{Q16.16}:
 \begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
-  \item Nhóm ghi gồm kênh địa chỉ ghi (\texttt{AW}), kênh dữ liệu ghi (\texttt{W}) và kênh phản hồi ghi (\texttt{B}).
-  \item Nhóm đọc gồm kênh địa chỉ đọc (\texttt{AR}) và kênh dữ liệu đọc (\texttt{R}).
+  \item 16 bit cao \texttt{y\_state[31:16]} lưu phần nguyên có dấu dạng bù 2 trong phạm vi $[-32768, +32767]$.
+  \item 16 bit thấp \texttt{y\_state[15:0]} lưu phần phân số nhị phân với bước lượng tử hóa $2^{-16} \approx 1,526 \times 10^{-5}$.
 \end{itemize}
 
-Mỗi kênh đều dùng cơ chế bắt tay 2 dây \texttt{VALID/READY}: dữ liệu chỉ được chốt tại sườn lên của \texttt{S\_AXI\_ACLK} khi cả hai tín hiệu cùng ở mức 1. Do mỗi thanh ghi rộng 32-bit (4 byte), hai bit địa chỉ thấp \texttt{ADDR[1:0]} đánh địa chỉ theo byte, còn 2 bit kế tiếp \texttt{ADDR[3:2]} dùng để giải mã 4 thanh ghi cách nhau 4 byte là \texttt{0x00}, \texttt{0x04}, \texttt{0x08} và \texttt{0x0C}.
+Khi mẫu vào 16 bit có dấu $x[n]$ đi vào bộ lọc, phần cứng ghép thêm 16 bit 0 ở phía dưới để đổi sang dạng Q16.16 với giá trị $X_{\text{Q16}} = x[n] \times 2^{16}$. Tuy nhiên, nếu thực hiện phép trừ $X_{\text{Q16}} - Y_{\text{Q16}}$ ngay trên độ rộng 32 bit thì sẽ gặp lỗi tràn số trong trường hợp hai số trái dấu và biên độ lớn (ví dụ $x = +32767$ và $y = -32768$ cho hiệu $+65535$, vượt quá giới hạn $+32767$ của số có dấu 32 bit Q16.16). Để tránh hoàn toàn rủi ro này, cả hai toán hạng được mở rộng dấu thêm 1 bit lên \textbf{33 bit có dấu (Q17.16)} trước khi tính hiệu và dịch phải:
+\begin{equation}
+  Y_{\text{next}} = Y_{\text{ext}} + \big((X_{\text{ext}} - Y_{\text{ext}}) \ggg k\big)
+  \label{eq:ch2_33bit}
+\end{equation}
+Trong biểu thức~\eqref{eq:ch2_33bit}, hiệu $X_{\text{ext}} - Y_{\text{ext}}$ nằm tối đa trong đoạn $[-65536, +65535]$, vừa gọn trong dải của 33 bit Q17.16. Sau khi dịch phải và cộng lại với $Y_{\text{ext}}$, vì kết quả mới luôn nằm giữa $X_{\text{ext}}$ và $Y_{\text{ext}}$ nên nó quay về nằm gọn trong dải 32 bit Q16.16; việc lấy 32 bit thấp \texttt{y\_next[31:0]} chốt vào \texttt{y\_state} không bao giờ bị tràn.
 
-\subsection{Hệ thống MicroBlaze và kit Arty A7-35T}
+Ngoài ra, cần lưu ý một đặc điểm của số âm dạng bù 2: khi cắt bỏ 16 bit lẻ để lấy phần nguyên 16 bit \texttt{y\_state[31:16]}, phép cắt bit tương đương hàm làm tròn xuống âm vô cùng ($\lfloor y \rfloor$). Do đó, với giá trị thực âm có phần lẻ như $-29,618$ hay $-147,214$, phần nguyên đọc từ thanh ghi phần cứng sẽ là $-30$ và $-148$, trong khi cách in tách dấu trừ và trị tuyệt đối trên phần mềm lại tách thành $-29$ kèm phần lẻ $,618$. Hiểu rõ quy tắc này giúp tránh nhầm lẫn khi đối chiếu hai cột kết quả ở Chương 4.
 
-Kit Digilent Arty A7-35T dùng chip FPGA Artix-7 \texttt{xc7a35ticsg324-1L} gồm 20\,800 Slice LUTs, 41\,600 Flip-Flops, 50 khối BRAM 36 Kb, 90 khối DSP48E1 và 5 khối MMCM~\cite{arty_rm}. Bo mạch tích hợp sẵn nguồn thạch anh 100 MHz (chân \texttt{E3}), nút nhấn reset tích cực mức thấp \texttt{CK\_RST} (chân \texttt{C2}), 4 công tắc gạt \texttt{SW0..SW3}, 4 LED đơn xanh lá \texttt{LD4..LD7} và mạch cầu FTDI vừa nạp JTAG vừa giao tiếp USB-UART qua chung một sợi cáp Micro-USB.
+\subsection{Giao thức bus ngoại vi AXI4-Lite}
 
-Trên chip Artix-7, em dựng vi xử lý mềm 32-bit MicroBlaze~\cite{ug984} dùng 64 KB bộ nhớ BRAM nội qua bus LMB (đủ chạy ứng dụng C kiểm thử mà không cần cấu hình bộ điều khiển DDR3 phức tạp). Các khối ngoại vi gồm GPIO, Timer, Uartlite và khối IP tự viết \texttt{iir\_ip\_0} được nối chung vào cổng \texttt{M\_AXI\_DP} của MicroBlaze thông qua \texttt{AXI SmartConnect}.
+Trong các hệ thống nhúng trên FPGA Xilinx, chuẩn bus AXI4-Lite của ARM~\cite{axi_spec} được dùng để vi xử lý giao tiếp với các khối ngoại vi dạng thanh ghi điều khiển. So với bản AXI4 đầy đủ, AXI4-Lite bỏ tính năng truyền cụm (mỗi lần chỉ truyền một từ dữ liệu 32 bit) nên mạch giải mã rất gọn nhẹ và dễ kiểm soát.
+
+Bus AXI4-Lite gồm 5 kênh độc lập dùng chung xung nhịp \texttt{S\_AXI\_ACLK} và reset tích cực mức thấp \texttt{S\_AXI\_ARESETN}:
+\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
+  \item Kênh địa chỉ ghi (\texttt{AWADDR}, \texttt{AWVALID}, \texttt{AWREADY}) và kênh dữ liệu ghi (\texttt{WDATA}, \texttt{WSTRB}, \texttt{WVALID}, \texttt{WREADY}) dùng để CPU truyền địa chỉ và dữ liệu xuống ngoại vi; sau khi ghi xong, ngoại vi phản hồi trạng thái \texttt{OKAY (2'b00)} trên kênh \texttt{B} (\texttt{BRESP}, \texttt{BVALID}, \texttt{BREADY}).
+  \item Kênh địa chỉ đọc (\texttt{ARADDR}, \texttt{ARVALID}, \texttt{ARREADY}) và kênh dữ liệu đọc (\texttt{RDATA}, \texttt{RRESP}, \texttt{RVALID}, \texttt{RREADY}) dùng để CPU đọc giá trị thanh ghi trở về.
+\end{itemize}
+
+Mọi giao dịch trên cả 5 kênh đều tuân theo quy tắc bắt tay 2 dây \texttt{VALID/READY}: thông tin chỉ được coi là truyền xong tại sườn lên xung nhịp khi cả \texttt{VALID} và \texttt{READY} cùng ở mức 1. Do độ rộng mỗi thanh ghi là 32 bit (4 byte), hai bit địa chỉ thấp \texttt{ADDR[1:0]} dùng để đánh chỉ số byte, còn các bit \texttt{ADDR[3:2]} giải mã chọn 1 trong 4 thanh ghi 32 bit tại các offset \texttt{0x00}, \texttt{0x04}, \texttt{0x08} và \texttt{0x0C}.
+
+\subsection{Phân tích định thời tĩnh (Timing) và tối ưu phần cứng trên FPGA}
+
+Sau khi tổng hợp và đặt đi dây, Vivado tiến hành phân tích định thời tĩnh (Static Timing Analysis)~\cite{ug906} cho tất cả các đường truyền dữ liệu giữa hai Flip-Flop trong mạch. Hai thông số quan trọng nhất cần theo dõi là \texttt{WNS} (Worst Negative Slack -- biên độ thời gian Setup) và \texttt{WHS} (Worst Hold Slack -- biên độ thời gian Hold). Để mạch chạy ổn định ở 100 MHz ($T_{\text{clk}} = 10\text{ ns}$), cả \texttt{WNS} và \texttt{WHS} đều phải lớn hơn hoặc bằng 0. Từ giá trị \texttt{WNS} có thể tính ngay tần số hoạt động tối đa lý thuyết của mạch:
+\begin{equation}
+  F_{\max} = \frac{1000}{10 - \text{WNS}} \quad (\text{MHz, với WNS tính theo ns})
+  \label{eq:ch2_fmax}
+\end{equation}
+
+Nếu bộ lọc dùng phép nhân số thực hoặc nhân cố định hệ số bất kỳ, mạch tổ hợp sẽ kéo dài độ trễ hoặc bắt buộc phải dùng khối DSP48E1. Với việc chọn hệ số $\alpha = 2^{-k}$, phép nhân biến thành bộ dịch phải 16 mức ghép nối tiếp giữa bộ trừ 33 bit và bộ cộng 33 bit (đều tận dụng chuỗi nhớ nhanh \texttt{CARRY4} sẵn có trên Slice của Artix-7), giúp độ trễ đường dữ liệu nằm gọn dưới 8 ns, đạt dư biên độ timing cho 100 MHz mà không cần tách pipeline phức tạp.
+
+\subsection{Kit Arty A7-35T, chip Artix-7 XC7A35T và vi xử lý MicroBlaze}
+
+Bo mạch Digilent Arty A7-35T~\cite{arty_rm} sử dụng chip Artix-7 \texttt{xc7a35ticsg324-1L} thuộc dòng 7-Series của Xilinx~\cite{ug474}. Bên trong chip, mỗi khối logic CLB chứa hai Slice gồm các bảng tra \texttt{LUT6} (tạo mạch tổ hợp), Flip-Flop (lưu trạng thái đồng bộ) và chuỗi nhớ nhanh \texttt{CARRY4}. Ngoài ra chip còn có 50 khối Block RAM 36 Kb, 90 khối nhân cộng DSP48E1, 5 bộ tạo xung MMCM và 32 bộ đệm xung nhịp toàn cục \texttt{BUFGCTRL}.
+
+Để điều khiển và kiểm thử khối \texttt{iir\_ip} thuận tiện bằng ngôn ngữ C, em sử dụng vi xử lý mềm 32 bit \textbf{MicroBlaze}~\cite{ug984} kết nối 64 KB bộ nhớ BRAM nội qua bus cục bộ ILMB/DLMB. Cách dùng BRAM nội giúp hệ thống gọn nhẹ, không phải khởi tạo bộ điều khiển RAM ngoài DDR3 mà vẫn đủ bộ nhớ để chạy chương trình kiểm thử, in bảng UART và đọc ngoại vi GPIO, Timer. Bảng~\ref{tab:artix7} tóm tắt tài nguyên khả dụng trên chip và vai trò của chúng trong đề tài.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|P{4.1cm}|M{2.6cm}|L|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Loại tài nguyên} & \textbf{Khả dụng} & \textbf{Vai trò trong thiết kế bộ lọc IIR} \\
+    \hline
+    Slice LUTs (\texttt{LUT6}) & 20\,800 & Logic của MicroBlaze, AXI SmartConnect, bộ dịch phải \texttt{{>}{>}{>} k} và giải mã thanh ghi \texttt{iir\_ip} \\
+    \hline
+    Flip-Flop (Slice Registers) & 41\,600 & Thanh ghi CPU, FSM AXI4-Lite, thanh ghi \texttt{slv\_reg0/1} và trạng thái \texttt{y\_state} \\
+    \hline
+    Chuỗi cộng nhanh \texttt{CARRY4} & 8\,150 & Thực hiện nhanh phép trừ 33 bit và cộng tích lũy 33 bit trong lõi lọc \\
+    \hline
+    Block RAM (36 Kb) & 50 (1\,800 Kb) & Dùng 16 khối (64 KB) làm bộ nhớ lệnh và dữ liệu cục bộ cho MicroBlaze \\
+    \hline
+    DSP48E1 & 90 & Không sử dụng vì phép nhân đã đổi thành phép dịch phải theo $2^{-k}$ \\
+    \hline
+    MMCM / \texttt{BUFGCTRL} & 5 / 32 & Dùng 1 MMCM (\texttt{clk\_wiz\_1}) và 4 \texttt{BUFGCTRL} phân phối xung 100 MHz \\
+    \hline
+    Chân I/O (Bonded IOB) & 210 & Dùng 12 chân chuẩn LVCMOS33 cho clock, reset, UART, 4 công tắc và 4 LED \\
+    \hline
+  \end{tabularx}
+  \caption{Tài nguyên phần cứng của chip Artix-7 \texttt{xc7a35ticsg324-1L} và vai trò trong đề tài.}
+  \label{tab:artix7}
+\end{table}
 
 % ==============================================================================
 % CHUONG 3: THIET KE HE THONG
@@ -439,20 +471,47 @@ Trên chip Artix-7, em dựng vi xử lý mềm 32-bit MicroBlaze~\cite{ug984} d
 
 \subsection{Kiến trúc tổng thể}
 
-Hệ thống gồm hai phần phối hợp với nhau: phần cứng trên FPGA thực hiện bộ lọc IIR bậc 1, còn phần mềm C chạy trên MicroBlaze chịu trách nhiệm đưa mẫu kiểm thử vào IP, đọc kết quả ra in lên máy tính qua UART, đo số chu kỳ bus bằng Timer và đọc công tắc gạt để đổi hệ số $k$.
+Hệ thống được chia thành hai phần phối hợp chặt chẽ: phần cứng trên FPGA bao gồm vi xử lý mềm MicroBlaze, khối IP lọc số tự thiết kế \texttt{iir\_ip\_0} cùng các ngoại vi AXI chuẩn (GPIO, Timer, Uartlite); phần mềm C chạy trên MicroBlaze chịu trách nhiệm cấu hình hệ số $k$, nạp mẫu thử vào thanh ghi của IP, đọc kết quả ra in qua UART để đối chiếu với phép tính \texttt{float} và giám sát công tắc gạt theo thời gian thực.
 
-Ở mức đỉnh, thiết kế \texttt{design\_1\_wrapper} nối ra ngoài đúng 12 chân vật lý gồm xung nhịp 100 MHz, nút reset, 2 dây UART, 4 chân công tắc vào và 4 chân LED ra. Hình~\ref{fig:schematic_iir} là sơ đồ sau tổng hợp (\textit{Synthesized Schematic}) mức đỉnh thu được trên Vivado, thể hiện rõ 12 cổng I/O đi qua các bộ đệm \texttt{IBUF}/\texttt{OBUF} vào hệ thống con \texttt{design\_1\_i}.
+Ở lớp ngoài cùng, module đỉnh \texttt{design\_1\_wrapper} kết nối ra bo mạch Arty A7-35T đúng 12 chân vật lý như mô tả tại Bảng~\ref{tab:top_ports}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|P{4.5cm}|M{1.6cm}|M{1.7cm}|L|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Tên cổng} & \textbf{Chiều} & \textbf{Độ rộng} & \textbf{Chức năng} \\
+    \hline
+    \texttt{sys\_clock} & in & 1 bit & Xung nhịp chính 100 MHz từ thạch anh trên kit \\
+    \hline
+    \texttt{reset} & in & 1 bit & Reset toàn hệ thống từ nút \texttt{CK\_RST} (tích cực mức thấp) \\
+    \hline
+    \texttt{usb\_uart\_rxd} & in & 1 bit & Đường nhận dữ liệu nối tiếp từ cầu USB-UART FTDI \\
+    \hline
+    \texttt{usb\_uart\_txd} & out & 1 bit & Đường phát bảng kết quả kiểm thử lên máy tính \\
+    \hline
+    \texttt{dip\_switches\_4bits\_\allowbreak tri\_i[3:0]} & in & 4 bit & Đọc 4 công tắc gạt \texttt{SW3..SW0} chọn hệ số dịch $k$ \\
+    \hline
+    \texttt{led\_4bits\_tri\_o[3:0]} & out & 4 bit & Điều khiển 4 LED đơn \texttt{LD7..LD4} hiển thị nhị phân của $k$ \\
+    \hline
+  \end{tabularx}
+  \caption{Giao diện 12 cổng vào/ra của module đỉnh \texttt{design\_1\_wrapper}.}
+  \label{tab:top_ports}
+\end{table}
+
+Hình~\ref{fig:schematic_iir} là sơ đồ sau tổng hợp (\textit{Synthesized Schematic}) mức đỉnh thu được trên Vivado 2025.2. Quan sát từ trái sang phải có thể thấy rõ toàn bộ các tín hiệu vào (\texttt{dip\_switches\_4bits\_\allowbreak tri\_i[3:0]}, \texttt{reset}, \texttt{sys\_clock}, \texttt{usb\_uart\_rxd}) đều đi qua bộ đệm vào \texttt{IBUF} vào khối hệ thống \texttt{design\_1\_i}, còn các tín hiệu ra (\texttt{led\_4bits\_\allowbreak tri\_o[3:0]}, \texttt{usb\_uart\_txd}) đi qua bộ đệm ra \texttt{OBUF} trước khi tới chân chip FPGA.
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.96\textwidth}{schematic_iir.png}{Sơ đồ Synthesized Schematic mức đỉnh design\_1\_wrapper trên Vivado}
-  \caption{Sơ đồ mạch sau tổng hợp mức đỉnh \texttt{design\_1\_wrapper} trên Vivado.}
+  \safeimage{width=0.96\textwidth}{schematic_iir.png}{Sơ đồ Synthesized Schematic mức đỉnh design\_1\_wrapper trên Vivado 2025.2}
+  \caption{Sơ đồ sau tổng hợp mức đỉnh \texttt{design\_1\_wrapper} trên Vivado 2025.2.}
   \label{fig:schematic_iir}
 \end{figure}
 
-\subsection{Bản đồ thanh ghi của khối \texttt{iir\_ip}}
+\subsection{Bản đồ thanh ghi và giao diện AXI4-Lite của khối \texttt{iir\_ip}}
 
-Khối IP ngoại vi \texttt{iir\_ip} dùng 4 thanh ghi 32-bit nằm trong dải địa chỉ offset từ \texttt{0x00} đến \texttt{0x0C} như Bảng~\ref{tab:reg_map}.
+Khối \texttt{iir\_ip} được tổ chức thành hai tệp Verilog: module đỉnh \texttt{iir\_ip.v} khai báo giao diện bus \texttt{S00\_AXI} (độ rộng dữ liệu 32 bit, độ rộng địa chỉ 4 bit), và module con \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI.v} chứa hai máy trạng thái AXI4-Lite cùng mạch lọc IIR. Bảng~\ref{tab:reg_map} mô tả chi tiết 4 thanh ghi của khối IP.
 
 \begin{table}[H]
   \centering
@@ -460,266 +519,90 @@ Khối IP ngoại vi \texttt{iir\_ip} dùng 4 thanh ghi 32-bit nằm trong dải
   \begin{tabularx}{\textwidth}{|M{1.4cm}|M{2.8cm}|M{1.8cm}|L|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Offset} & \textbf{Thanh ghi} & \textbf{Truy cập} & \textbf{Chức năng} \\
+    \textbf{Offset} & \textbf{Tên thanh ghi} & \textbf{Truy cập} & \textbf{Cấu trúc bit và chức năng} \\
     \hline
-    \texttt{0x00} & \texttt{X\_IN} (\texttt{slv\_reg0}) & Đọc / Ghi & 16 bit thấp nhận mẫu vào có dấu $x[n]$. Mỗi lần CPU ghi vào đây, mạch tự phát xung \texttt{x\_write\_pulse} để kích hoạt tính mẫu $y[n]$ mới. \\
+    \texttt{0x00} & \texttt{X\_IN} (\texttt{slv\_reg0}) & Đọc / Ghi & Bit \texttt{[15:0]} nhận mẫu vào 16 bit có dấu $x[n]$. Mỗi giao dịch ghi vào địa chỉ này tự động kích hoạt xung \texttt{x\_write\_pulse} rộng 1 chu kỳ để tính mẫu $y[n]$ mới. \\
     \hline
-    \texttt{0x04} & \texttt{CTRL\_K} (\texttt{slv\_reg1}) & Đọc / Ghi & Bit \texttt{[3:0]} đặt hệ số dịch $k$ ($0 \dots 15$). Bit \texttt{[4]} là tín hiệu xóa mềm đồng bộ để đặt lại \texttt{y\_state = 0}. \\
+    \texttt{0x04} & \texttt{CTRL\_K} (\texttt{slv\_reg1}) & Đọc / Ghi & Bit \texttt{[3:0]} quy định hệ số dịch $k$ ($0 \dots 15$). Bit \texttt{[4]} là bit xóa mềm đồng bộ (\texttt{s\_rst = 1} đặt lại \texttt{y\_state = 0}). \\
     \hline
-    \texttt{0x08} & \texttt{Y\_INT} & Chỉ đọc & Trả về phần nguyên 16-bit có dấu mở rộng dấu lên 32-bit: \texttt{\{\{16\{y\_state[31]\}\},\allowbreak\ y\_state[31:16]\}}. \\
+    \texttt{0x08} & \texttt{Y\_INT} & Chỉ đọc & Trả về phần nguyên 16 bit có dấu đã mở rộng dấu lên 32 bit: \texttt{\{\{16\{y\_state[31]\}\},\allowbreak\ y\_state[31:16]\}}. \\
     \hline
-    \texttt{0x0C} & \texttt{Y\_Q16} & Chỉ đọc & Trả về toàn bộ thanh ghi trạng thái 32-bit \texttt{y\_state} ở định dạng dấu phẩy tĩnh \texttt{Q16.16}. \\
+    \texttt{0x0C} & \texttt{Y\_Q16} & Chỉ đọc & Trả về nguyên giá trị 32 bit có dấu của thanh ghi trạng thái \texttt{y\_state} ở định dạng \texttt{Q16.16}. \\
     \hline
   \end{tabularx}
-  \caption{Bản đồ thanh ghi giao tiếp AXI4-Lite của khối \texttt{iir\_ip}.}
+  \caption{Bản đồ 4 thanh ghi 32 bit giao tiếp AXI4-Lite của khối \texttt{iir\_ip}.}
   \label{tab:reg_map}
 \end{table}
 
-Cách thiết kế tự phát xung \texttt{x\_write\_pulse} ngay khi ghi vào \texttt{0x00} giúp phía phần mềm rất gọn: chỉ cần ghi mẫu $x[n]$ vào \texttt{X\_IN} là sau đúng 1 chu kỳ xung nhịp (10 ns), kết quả mới đã nằm sẵn trong \texttt{Y\_INT} và \texttt{Y\_Q16} để đọc ra luôn, không cần viết thêm thanh ghi \texttt{START} hay vòng chờ cờ \texttt{DONE}.
+Trong khung mẫu AXI4-Lite mặc định của Vivado có sẵn 4 thanh ghi \texttt{slv\_reg0..3} cho phép ghi cả 4 địa chỉ. Tuy nhiên trong thiết kế này hai địa chỉ \texttt{0x08} và \texttt{0x0C} chỉ dùng để đọc trực tiếp ngõ ra bộ lọc \texttt{y\_state}, nên em đã lược bỏ \texttt{slv\_reg2} và \texttt{slv\_reg3} để gọn mã nguồn và tránh dư thừa 64 Flip-Flop không dùng tới. Cơ chế tự tạo xung \texttt{x\_write\_pulse} ngay khi CPU ghi \texttt{0x00} cũng giúp đơn giản hóa phần mềm vì không cần thao tác ghi bit \texttt{START} hay thăm dò cờ \texttt{BUSY}.
 
-\subsection{Thiết kế giao tiếp AXI4-Lite Slave}
+\subsection{Thiết kế đường dữ liệu 33 bit Q17.16 bên trong lõi \texttt{iir\_ip}}
 
-Phần giao tiếp bus trong tệp \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI.v} được em phát triển từ khung AXI4-Lite Slave 4 thanh ghi của Vivado và rút gọn lại cho phù hợp với mạch lọc. Do hai địa chỉ \texttt{0x08} và \texttt{0x0C} chỉ dùng để đọc trực tiếp ngõ ra \texttt{y\_state}, em bỏ đi hai thanh ghi dư \texttt{slv\_reg2} và \texttt{slv\_reg3} để tránh lãng phí 64 Flip-Flop không sử dụng.
-
-Khi có giao dịch ghi hợp lệ (\texttt{S\_AXI\_WVALID \&\& axi\_wready == 1}):
+Bên trong module \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI}, lõi lọc nhận trực tiếp mẫu vào từ 16 bit thấp của \texttt{slv\_reg0}, hệ số dịch \texttt{k\_val = slv\_reg1[3:0]} và cờ xóa mềm \texttt{s\_rst = slv\_reg1[4]}. Toàn bộ phép tính số học được tách ra thành mạch tổ hợp 33 bit có dấu độc lập bên ngoài khối đồng bộ:
 \begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
-  \item Nếu địa chỉ giải mã là \texttt{2'h0}, dữ liệu được nạp vào \texttt{slv\_reg0} theo mặt nạ \texttt{S\_AXI\_WSTRB}, đồng thời bật \texttt{x\_write\_pulse <= 1'b1} trong đúng 1 chu kỳ.
-  \item Nếu địa chỉ là \texttt{2'h1}, dữ liệu được nạp vào \texttt{slv\_reg1} để thay đổi hệ số $k$ hoặc xóa mềm bộ lọc.
+  \item \texttt{x\_q16}: nối dấu \texttt{slv\_reg0[15]} lên bit 32, giữ \texttt{slv\_reg0[15:0]} ở phần nguyên và điền \texttt{16'd0} vào phần phân số.
+  \item \texttt{y\_ext}: nối dấu \texttt{y\_state[31]} lên bit 32 kèm 32 bit trạng thái cũ \texttt{y\_state}.
+  \item \texttt{diff = x\_q16 - y\_ext}: phép trừ có dấu 33 bit, đảm bảo không bao giờ tràn dấu kể cả khi đầu vào nhảy từ $-32768$ lên $+32767$.
+  \item \texttt{y\_next = y\_ext + (diff {>}{>}{>} k\_val)}: dịch phải số học theo 4 bit \texttt{k\_val} (giữ nguyên bit dấu của \texttt{diff}) rồi cộng vào \texttt{y\_ext}.
 \end{itemize}
 
-Khi đọc dữ liệu, bộ ghép kênh tổ hợp \texttt{S\_AXI\_RDATA} chọn trực tiếp từ \texttt{slv\_reg0}, \texttt{slv\_reg1}, phần nguyên mở rộng dấu của \texttt{y\_state} hoặc toàn bộ 32 bit \texttt{y\_state} tùy theo \texttt{axi\_araddr[3:2]}.
+Ở lần viết đầu tiên, em đặt các biến trung gian \texttt{x\_q16}, \texttt{y\_ext}, \texttt{diff}, \texttt{y\_next} dạng \texttt{reg} dùng phép gán blocking (\texttt{=}) ngay bên trong khối tuần tự \texttt{always @(posedge S\_AXI\_ACLK)}. Sau khi rà soát lại chuẩn viết RTL, em tách toàn bộ 4 tín hiệu này ra ngoài dưới dạng \texttt{wire signed [32:0]} dùng \texttt{assign}, còn trong khối đồng bộ chỉ giữ duy nhất phép gán non-blocking \texttt{y\_state <= y\_next[31:0]}. Cách viết này rõ ràng hơn giữa phần tổ hợp và thanh ghi chốt mà vẫn giữ nguyên 100\% hành vi mạch. Trình tự xử lý mỗi mẫu theo từng cạnh lên xung nhịp được tóm tắt tại Bảng~\ref{tab:cycle_seq}.
 
-\subsection{Lõi tính toán bộ lọc IIR bậc 1}
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|M{2.1cm}|M{2.9cm}|L|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Thời điểm} & \textbf{Tín hiệu kích hoạt} & \textbf{Hoạt động bên trong khối \texttt{iir\_ip}} \\
+    \hline
+    Cạnh lên $T_1$ & \texttt{S\_AXI\_WVALID \&\& axi\_wready} tại \texttt{0x00} & Chốt mẫu $x[n]$ từ \texttt{S\_AXI\_WDATA[15:0]} vào \texttt{slv\_reg0}, bật cờ \texttt{x\_write\_pulse <= 1'b1} và trả phản hồi \texttt{BVALID}. \\
+    \hline
+    Giữa $T_1 \to T_2$ & Mạch tổ hợp 33 bit & Tính song song \texttt{x\_q16}, \texttt{y\_ext}, hiệu \texttt{diff}, dịch phải \texttt{diff {>}{>}{>} k\_val} và tổng \texttt{y\_next} trước cạnh lên $T_2$. \\
+    \hline
+    Cạnh lên $T_2$ ($+10\text{ ns}$) & \texttt{x\_write\_pulse == 1'b1} & Chốt kết quả mới \texttt{y\_state <= y\_next[31:0]} và tự hạ \texttt{x\_write\_pulse <= 1'b0}. \\
+    \hline
+    Giao dịch đọc tiếp theo & \texttt{S\_AXI\_ARVALID} tại \texttt{0x08} / \texttt{0x0C} & Xuất ngay phần nguyên mở rộng dấu hoặc giá trị \texttt{Q16.16} đầy đủ của \texttt{y\_state} ra \texttt{S\_AXI\_RDATA}. \\
+    \hline
+  \end{tabularx}
+  \caption{Trình tự hoạt động theo chu kỳ xung nhịp 100 MHz của lõi \texttt{iir\_ip}.}
+  \label{tab:cycle_seq}
+\end{table}
 
-Đoạn mã~\ref{lst:iir_core} là phần lõi xử lý tín hiệu và giải mã ghi/đọc thanh ghi trong tệp \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI.v}. Ban đầu em viết các biến trung gian \texttt{x\_q16}, \texttt{diff}, \texttt{y\_next} bằng phép gán \texttt{=} ngay bên trong khối \texttt{always @(posedge S\_AXI\_ACLK)}, sau đó rà soát lại đã tách toàn bộ sang \texttt{wire signed [32:0]} bên ngoài để đúng chuẩn coding style RTL và tránh nhầm lẫn khi tổng hợp.
+\subsection{Đóng gói khối IP và sửa trình điều khiển cho Vitis}
 
-\begin{lstlisting}[style=verilogstyle, caption={Phần giải mã thanh ghi và lõi tính toán bộ lọc IIR Q16.16 trong \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI.v}.}, label={lst:iir_core}]
-    // Ghi thanh ghi slv_reg0 (X_IN) va slv_reg1 (CTRL_K)
-    always @(posedge S_AXI_ACLK) begin
-        if (S_AXI_ARESETN == 1'b0) begin
-            slv_reg0      <= 0;
-            slv_reg1      <= 0;
-            x_write_pulse <= 1'b0;
-        end else begin
-            x_write_pulse <= 1'b0;
-            if (S_AXI_WVALID && axi_wready) begin
-                case ((S_AXI_AWVALID) ? S_AXI_AWADDR[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB]
-                                      : axi_awaddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB])
-                    2'h0: begin
-                        for (byte_index = 0; byte_index <= 3; byte_index = byte_index + 1)
-                            if (S_AXI_WSTRB[byte_index] == 1)
-                                slv_reg0[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
-                        x_write_pulse <= 1'b1;
-                    end
-                    2'h1: begin
-                        for (byte_index = 0; byte_index <= 3; byte_index = byte_index + 1)
-                            if (S_AXI_WSTRB[byte_index] == 1)
-                                slv_reg1[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
-                    end
-                    default: begin
-                        slv_reg0 <= slv_reg0;
-                        slv_reg1 <= slv_reg1;
-                    end
-                endcase
-            end
-        end
-    end
-
-    // Doc 4 thanh ghi 0x00, 0x04, 0x08, 0x0C
-    assign S_AXI_RDATA = (axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h0) ? slv_reg0 :
-                         (axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h1) ? slv_reg1 :
-                         (axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h2) ? {{16{y_state[31]}}, y_state[31:16]} :
-                         (axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h3) ? y_state : 32'd0;
-
-    // Mach to hop 33-bit Q17.16: y[n] = y[n-1] + ((x[n] - y[n-1]) >>> k)
-    wire [3:0]         k_val  = slv_reg1[3:0];
-    wire               s_rst  = slv_reg1[4];
-    wire signed [32:0] x_q16  = {slv_reg0[15], slv_reg0[15:0], 16'd0};
-    wire signed [32:0] y_ext  = {y_state[31], y_state};
-    wire signed [32:0] diff   = x_q16 - y_ext;
-    wire signed [32:0] y_next = y_ext + (diff >>> k_val);
-
-    always @(posedge S_AXI_ACLK) begin
-        if (S_AXI_ARESETN == 1'b0) begin
-            y_state <= 32'sd0;
-        end else if (s_rst == 1'b1) begin
-            y_state <= 32'sd0;
-        end else if (x_write_pulse == 1'b1) begin
-            y_state <= y_next[31:0];
-        end
-    end
-\end{lstlisting}
-
-Nhìn vào trình tự hoạt động theo clock: ở cạnh lên $T_1$ khi CPU ghi $x[n]$ vào \texttt{0x00}, thanh ghi \texttt{slv\_reg0} nhận giá trị mới và \texttt{x\_write\_pulse} lên mức 1. Sang cạnh lên $T_2$, mạch tổ hợp 33-bit đã tính xong \texttt{y\_next} từ \texttt{slv\_reg0} mới và \texttt{y\_state} cũ, nên \texttt{y\_state} cập nhật đúng $y[n]$ còn \texttt{x\_write\_pulse} tự hạ về 0.
-
-\subsection{Đóng gói IP và sửa driver cho Vitis}
-
-Lõi Verilog sau khi viết xong được đóng gói bằng \textbf{Tools $\to$ Create and Package New IP} với tên \texttt{xilinx.com:user:iir\_ip:1.0} lưu tại \texttt{iir\_proj/iir\_ip\_1\_0}. Hình~\ref{fig:package_ip} cho thấy giao diện \textit{Ports and Interfaces} sau khi đóng gói, trong đó các cổng \texttt{S00\_AXI}, \texttt{S00\_AXI\_CLK} và \texttt{S00\_AXI\_RST} đã được nhận diện đầy đủ.
+Sau khi hoàn thiện RTL, em đóng gói thiết kế bằng Vivado IP Packager với định danh \texttt{xilinx.com:user:iir\_ip:1.0} trong thư mục \texttt{iir\_proj/iir\_ip\_1\_0}. Hình~\ref{fig:package_ip} thể hiện cửa sổ \textit{Ports and Interfaces} sau đóng gói, xác nhận đầy đủ các giao diện chuẩn \texttt{S00\_AXI}, \texttt{S00\_AXI\_CLK} và \texttt{S00\_AXI\_RST}.
 
 \begin{figure}[H]
   \centering
   \safeimage{width=0.90\textwidth}{package_ip.png}{Giao diện Ports and Interfaces của khối iir\_ip trong Vivado IP Packager}
-  \caption{Giao diện đóng gói khối IP \texttt{iir\_ip\_v1\_0} trên Vivado IP Packager.}
+  \caption{Cửa sổ đóng gói khối IP \texttt{iir\_ip\_v1\_0} trên Vivado IP Packager.}
   \label{fig:package_ip}
 \end{figure}
 
-Trong quá trình mang gói phần cứng sang Vitis trên Windows, em gặp hai lỗi khá phổ biến với IP tự tạo từ Vivado và đã sửa lại trong thư mục \texttt{drivers/iir\_ip\_v1\_0/src/}:
-\begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-  \item \textbf{Lỗi \texttt{Makefile} khi build Platform:} File \texttt{Makefile} mặc định ghi \texttt{LIBSOURCES=*.c} khiến trình biên dịch \texttt{mb-gcc} trên Windows báo lỗi không hiểu ký tự \texttt{*}. Em sửa lại ghi rõ từng file \texttt{LIBSOURCES=iir\_ip.c iir\_ip\_selftest.c} và \texttt{OUTS=iir\_ip.o iir\_ip\_selftest.o}.
-  \item \textbf{Lỗi hàm \texttt{iir\_ip\_selftest.c}:} Bản tự sinh ghi thử 4 giá trị vào cả 4 thanh ghi rồi đọc lại để so sánh, nhưng vì \texttt{0x08} và \texttt{0x0C} là ngõ ra chỉ đọc nên tự kiểm tra mặc định sẽ báo sai. Em viết lại hàm này để xóa mềm, đặt $k = 2$, bơm mẫu $x = 1000$ và kiểm tra đúng \texttt{Y\_INT == 250} cùng \texttt{Y\_Q16 == (250 {<}{<} 16)}.
+Trong lúc chuyển tệp phần cứng sang Vitis trên Windows, em gặp hai lỗi từ bộ driver tự sinh của Vivado và đã sửa trực tiếp trong thư mục \texttt{drivers/\allowbreak iir\_ip\_v1\_0/\allowbreak src/}:
+\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
+  \item Tệp \texttt{Makefile} mặc định ghi \texttt{LIBSOURCES=*.c} khiến trình biên dịch \texttt{mb-gcc} trên Windows báo lỗi không mở rộng được ký tự \texttt{*}. Em sửa lại liệt kê tường minh \texttt{iir\_ip.c} và \texttt{iir\_ip\_\allowbreak selftest.c}, nhờ đó quá trình build Platform trên Vitis chạy thông suốt.
+  \item Hàm tự kiểm tra mặc định \texttt{iir\_ip\_\allowbreak selftest.c} ghi thử dữ liệu vào cả 4 thanh ghi rồi đọc lại so sánh nên sẽ báo lỗi ở hai địa chỉ chỉ đọc \texttt{0x08} và \texttt{0x0C}. Em viết lại hàm này để xóa mềm bộ lọc, cấu hình $k = 2$, bơm mẫu $x = 1000$ và kiểm tra đúng ngõ ra \texttt{Y\_INT == 250} cùng \texttt{Y\_Q16} tương ứng $250 \times 2^{16}$, đồng thời bổ sung các macro đặt tên thanh ghi rõ ràng trong \texttt{iir\_ip.h}.
 \end{itemize}
 
-\subsection{Phần mềm điều khiển và kiểm thử trên Vitis}
+\subsection{Xây dựng hệ thống nhúng MicroBlaze trên Vivado (\texttt{design\_1})}
 
-Chương trình \texttt{main.c} trong dự án \texttt{iir\_app} thực hiện hai việc chính: chạy bài kiểm thử 20 mẫu cố định để đối chiếu phần cứng với phần mềm, sau đó vào vòng lặp \texttt{while(1)} theo dõi 4 công tắc \texttt{SW0..SW3} để hiển thị ra 4 LED \texttt{LD4..LD7} và cập nhật hệ số $k$ mới xuống IP.
-
-Vì hàm \texttt{xil\_printf} trên MicroBlaze không hỗ trợ định dạng \texttt{\%f}, em viết thêm hàm \texttt{print\_fixed\_q16()} tách phần nguyên bằng phép dịch \texttt{abs\_val {>}{>} 16} và đổi 16 bit phần lẻ ra 3 chữ số thập phân bằng \texttt{((abs\_val \& 0xFFFF) * 1000) {>}{>} 16}. Toàn bộ mã nguồn phần mềm chính được trình bày ở Đoạn mã~\ref{lst:main_c}.
-
-\begin{lstlisting}[style=cstyle, caption={Chương trình kiểm thử phần cứng và theo dõi công tắc -- LED trên Vitis (\texttt{main.c}).}, label={lst:main_c}]
-#include "xparameters.h"
-#include "xil_printf.h"
-#include "xil_io.h"
-#include "xgpio.h"
-#include "xtmrctr.h"
-
-#define IIR_BASE          XPAR_IIR_IP_0_BASEADDR
-#define IIR_REG_X_IN      0x00U
-#define IIR_REG_CTRL_K    0x04U
-#define IIR_REG_Y_INT     0x08U
-#define IIR_REG_Y_Q16     0x0CU
-#define LED_CHANNEL       1
-#define SW_CHANNEL        2
-
-XGpio gpio;
-XTmrCtr tmr;
-
-static void iir_reset(u32 k)
-{
-    Xil_Out32(IIR_BASE + IIR_REG_CTRL_K, (1U << 4) | (k & 0x0FU));
-    Xil_Out32(IIR_BASE + IIR_REG_CTRL_K, (k & 0x0FU));
-}
-
-static void print_fixed_q16(s32 val_q16)
-{
-    if (val_q16 < 0) {
-        s32 abs_val = -val_q16;
-        xil_printf("-%4d.%03d", (int)(abs_val >> 16), (int)(((abs_val & 0xFFFF) * 1000) >> 16));
-    } else {
-        xil_printf(" %4d.%03d", (int)(val_q16 >> 16), (int)(((val_q16 & 0xFFFF) * 1000) >> 16));
-    }
-}
-
-int main(void)
-{
-    XGpio_Initialize(&gpio, XPAR_AXI_GPIO_0_BASEADDR);
-    XGpio_SetDataDirection(&gpio, LED_CHANNEL, 0x0U);
-    XGpio_SetDataDirection(&gpio, SW_CHANNEL, 0xFU);
-
-    XTmrCtr_Initialize(&tmr, XPAR_AXI_TIMER_0_BASEADDR);
-    XTmrCtr_SetOptions(&tmr, 0, XTC_AUTO_RELOAD_OPTION);
-    XTmrCtr_Start(&tmr, 0);
-
-    u32 sw_val = XGpio_DiscreteRead(&gpio, SW_CHANNEL) & 0x0FU;
-    u32 k = (sw_val == 0U) ? 2U : sw_val;
-    XGpio_DiscreteWrite(&gpio, LED_CHANNEL, k);
-    iir_reset(k);
-
-    xil_printf("\r\n============================================================\r\n");
-    xil_printf("   KIEM THU PHAN CUNG BO LOC IIR BAC 1 (iir_ip - Q16.16)\r\n");
-    xil_printf("============================================================\r\n");
-    xil_printf("He so dich k = %u (alpha = 2^-%u)\r\n\r\n", k, k);
-    xil_printf("Mau n |  x[n] | HW y_int | HW y_real |  SW ref   | Chu ky AXI\r\n");
-    xil_printf("------+-------+----------+-----------+-----------+-----------\r\n");
-
-    float y_sw = 0.0f;
-    float alpha = 1.0f / (float)(1U << k);
-
-    for (int n = 0; n < 20; n++) {
-        s16 x_sample = (n < 15) ? 1000 : -500;
-
-        u32 t_start = XTmrCtr_GetValue(&tmr, 0);
-        Xil_Out32(IIR_BASE + IIR_REG_X_IN, (u32)((u16)x_sample));
-        s32 y_hw_int = (s32)Xil_In32(IIR_BASE + IIR_REG_Y_INT);
-        s32 y_hw_q16 = (s32)Xil_In32(IIR_BASE + IIR_REG_Y_Q16);
-        u32 t_end = XTmrCtr_GetValue(&tmr, 0);
-
-        y_sw = y_sw + alpha * ((float)x_sample - y_sw);
-        s32 sw_q16 = (s32)(y_sw * 65536.0f);
-
-        xil_printf("  %2d  | %5d |   %5d  |", n, x_sample, y_hw_int);
-        print_fixed_q16(y_hw_q16);
-        xil_printf(" |");
-        print_fixed_q16(sw_q16);
-        xil_printf(" |    %u\r\n", (t_end - t_start));
-    }
-
-    xil_printf("\r\nHoan tat! Gat SW0..SW3 tren kit de doi k va xem tren LED.\r\n");
-
-    u32 prev_sw = sw_val;
-    while (1) {
-        u32 cur_sw = XGpio_DiscreteRead(&gpio, SW_CHANNEL) & 0x0FU;
-        XGpio_DiscreteWrite(&gpio, LED_CHANNEL, cur_sw);
-        if (cur_sw != prev_sw) {
-            prev_sw = cur_sw;
-            u32 new_k = (cur_sw == 0U) ? 2U : cur_sw;
-            iir_reset(new_k);
-            xil_printf("Da cap nhat he so moi: k = %u (SW = 0x%X)\r\n", new_k, cur_sw);
-        }
-    }
-    return 0;
-}
-\end{lstlisting}
-
-% ==============================================================================
-% CHUONG 4: MO PHONG, TRIEN KHAI VA KET QUA
-% ==============================================================================
-\newchapter{MÔ PHỎNG, TRIỂN KHAI VÀ KẾT QUẢ}
-
-\subsection{Mô phỏng khối \texttt{iir\_ip} trên Vivado XSim}
-
-Để kiểm tra riêng khối \texttt{iir\_ip} trước khi nạp mạch, em viết testbench \texttt{tb\_iir\_ip.v} tạo xung clock 100 MHz và hai tác vụ \texttt{axi\_write}, \texttt{axi\_read} mô phỏng đúng bắt tay AXI4-Lite. Kịch bản test gồm 3 phần: kiểm tra reset phần cứng, bơm 20 mẫu (15 mẫu $+1000$ rồi đổi sang 5 mẫu $-500$) với $k = 2$, cuối cùng kiểm tra xóa mềm và đổi sang $k = 3$ (bơm $x = 1000$ xem ngõ ra có đúng $125$ hay không).
-
-Kết quả chạy bằng Vivado Simulator (XSim v2025.2) kết thúc lúc 2445 ns với 0 lỗi như Đoạn mã~\ref{lst:xsim_log}.
-
-\begin{lstlisting}[style=consolestyle, caption={Kết quả in ra Tcl Console khi chạy \texttt{tb\_iir\_ip.v} trên Vivado XSim.}, label={lst:xsim_log}]
-------------------------------------------------------------
- MO PHONG KHOI IP BO LOC IIR BAC 1 (k = 2, alpha = 0.25)
-------------------------------------------------------------
-DUNG mau n= 0 | x= 1000 | y_int=  250 | y_q16=  16384000
-DUNG mau n= 1 | x= 1000 | y_int=  437 | y_q16=  28672000
-DUNG mau n= 2 | x= 1000 | y_int=  578 | y_q16=  37888000
-...
-DUNG mau n=14 | x= 1000 | y_int=  986 | y_q16=  64660210
-DUNG mau n=15 | x= -500 | y_int=  614 | y_q16=  40303157
-DUNG mau n=16 | x= -500 | y_int=  336 | y_q16=  22035367
-DUNG mau n=17 | x= -500 | y_int=  127 | y_q16=   8334525
-DUNG mau n=18 | x= -500 | y_int=  -30 | y_q16=  -1941107
-DUNG mau n=19 | x= -500 | y_int= -148 | y_q16=  -9647831
-DUNG Soft-Reset & k=3: x=1000 -> y_int=125
-KET QUA: TAT CA DUNG
-\end{lstlisting}
-
-Quan sát dạng sóng trên Hình~\ref{fig:sim_waveform} (đã đổi \texttt{x\_in\_sample} và \texttt{rd\_y\_int} sang chế độ Analog, hệ thập phân có dấu): ngõ ra \texttt{rd\_y\_int} tăng dần theo đường cong hàm mũ từ 0 lên 986 trong 15 mẫu đầu, sau đó giảm mượt xuống $-148$ khi đầu vào nhảy về $-500$, rồi lập tức về 0 khi kích hoạt xóa mềm và nhích lên 125 ở cuối với $k = 3$. Tín hiệu \texttt{errors} giữ bằng 0 từ đầu tới cuối.
+Khối \texttt{iir\_ip\_0} sau khi đóng gói được thêm vào kho IP của dự án \texttt{arty\_iir\_sys} và ghép vào sơ đồ khối \texttt{design\_1} trên Vivado IP Integrator (Hình~\ref{fig:block_design}). Các thành phần chính trong sơ đồ gồm:
+\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
+  \item \texttt{clk\_wiz\_1} và \texttt{rst\_clk\_wiz\_1\_100M}: nhận xung thạch anh 100 MHz (chân \texttt{E3}) và nút reset \texttt{CK\_RST} (chân \texttt{C2}) để tạo xung nhịp đồng bộ 100 MHz và tín hiệu reset sạch cấp chung cho CPU cùng toàn bộ ngoại vi.
+  \item \texttt{microblaze\_0}, \texttt{microblaze\_0\_local\_memory} (64 KB BRAM) và \texttt{mdm\_1}: vi xử lý mềm 32 bit chạy chương trình C kiểm thử và giao tiếp gỡ lỗi/nạp chương trình qua JTAG.
+  \item \texttt{axi\_smc} (AXI SmartConnect 1 cổng chủ -- 4 cổng tớ): nối cổng \texttt{M\_AXI\_DP} của MicroBlaze tới 4 ngoại vi gồm \texttt{axi\_gpio\_0} (kênh 1 ra 4 LED, kênh 2 vào 4 công tắc)~\cite{pg144}, \texttt{axi\_timer\_0} (bộ đếm 32 bit 100 MHz)~\cite{pg079}, \texttt{axi\_uartlite\_0} (UART 9600 baud) và khối lọc \texttt{iir\_ip\_0}.
+\end{itemize}
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.96\textwidth}{sim_waveform.png}{Dạng sóng mô phỏng Behavioral Simulation của tb\_iir\_ip.v trên Vivado XSim}
-  \caption{Dạng sóng mô phỏng hành vi của khối \texttt{iir\_ip} trên Vivado XSim.}
-  \label{fig:sim_waveform}
-\end{figure}
-
-\subsection{Block Design và tạo bitstream}
-
-Sau khi mô phỏng đạt yêu cầu, em ghép khối \texttt{iir\_ip\_0} vào sơ đồ khối \texttt{design\_1} trên Vivado IP Integrator (Hình~\ref{fig:block_design}). Toàn bộ hệ thống dùng chung xung nhịp 100 MHz từ \texttt{clk\_wiz\_1}, reset qua \texttt{rst\_clk\_wiz\_1\_100M}, vi xử lý \texttt{microblaze\_0} kết nối 64 KB \texttt{lmb\_bram} và đi qua \texttt{axi\_smc} tới 4 ngoại vi là \texttt{axi\_gpio\_0}, \texttt{axi\_timer\_0}, \texttt{axi\_uartlite\_0} và \texttt{iir\_ip\_0}.
-
-\begin{figure}[H]
-  \centering
-  \safeimage{width=0.98\textwidth}{block_design.png}{Sơ đồ khối Block Design (design\_1) trên Vivado}
-  \caption{Sơ đồ Block Design \texttt{design\_1} trên Vivado với khối \texttt{iir\_ip\_0} đã kết nối.}
+  \safeimage{width=0.98\textwidth}{block_design.png}{Sơ đồ khối Block Design (design\_1) trên Vivado với iir\_ip\_0}
+  \caption{Sơ đồ khối hệ thống nhúng MicroBlaze tích hợp \texttt{iir\_ip\_0} (\texttt{design\_1}) trên Vivado.}
   \label{fig:block_design}
 \end{figure}
 
-Bảng~\ref{tab:addr_map} và Bảng~\ref{tab:pin_map} ghi lại không gian địa chỉ trong \textit{Address Editor} và 12 chân I/O thực tế sau khi chạy Implementation tạo bitstream \texttt{design\_1\_wrapper.bit}.
+Không gian địa chỉ các khối trong \textit{Address Editor} và ánh xạ đầy đủ 12 chân vật lý trích từ báo cáo \texttt{design\_1\_wrapper\_io\_placed.rpt} được tổng hợp tại Bảng~\ref{tab:addr_map} và Bảng~\ref{tab:pin_map}.
 
 \begin{table}[H]
   \centering
@@ -727,7 +610,7 @@ Bảng~\ref{tab:addr_map} và Bảng~\ref{tab:pin_map} ghi lại không gian đ�
   \begin{tabularx}{\textwidth}{|L|P{4.4cm}|M{2.8cm}|M{2.1cm}|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Khối ngoại vi / Bộ nhớ} & \textbf{Giao diện} & \textbf{Địa chỉ cơ sở} & \textbf{Dung lượng} \\
+    \textbf{Khối thành phần} & \textbf{Giao diện kết nối} & \textbf{Địa chỉ cơ sở} & \textbf{Dung lượng} \\
     \hline
     \texttt{dlmb\_bram\_if\_cntlr} / \texttt{ilmb} & \texttt{SLMB/Mem} & \texttt{0x0000\_0000} & 64 KB \\
     \hline
@@ -740,68 +623,157 @@ Bảng~\ref{tab:addr_map} và Bảng~\ref{tab:pin_map} ghi lại không gian đ�
     \texttt{iir\_ip\_0} & \texttt{S00\_AXI/S00\_AXI\_reg} & \texttt{0x44A0\_0000} & 64 KB \\
     \hline
   \end{tabularx}
-  \caption{Phân bổ địa chỉ các khối trong hệ thống MicroBlaze.}
+  \caption{Bảng phân bổ không gian địa chỉ các khối trong hệ thống MicroBlaze.}
   \label{tab:addr_map}
 \end{table}
 
 \begin{table}[H]
   \centering
   \footnotesize
-  \begin{tabularx}{\textwidth}{|P{4.8cm}|M{2.3cm}|M{1.4cm}|M{1.8cm}|L|}
+  \begin{tabularx}{\textwidth}{|P{4.8cm}|M{2.4cm}|M{1.4cm}|M{1.8cm}|L|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Tín hiệu cổng ngoài} & \textbf{Chân FPGA} & \textbf{Hướng} & \textbf{Chuẩn I/O} & \textbf{Linh kiện trên Arty A7-35T} \\
+    \textbf{Cổng \texttt{design\_1\_wrapper}} & \textbf{Chân FPGA (CSG324)} & \textbf{Chiều} & \textbf{Chuẩn I/O} & \textbf{Kết nối trên kit Arty A7-35T} \\
     \hline
-    \texttt{sys\_clock} & \texttt{E3} & Input & LVCMOS33 & Thạch anh 100 MHz \\
+    \texttt{sys\_clock} & \texttt{E3} & Input & LVCMOS33 & Thạch anh 100 MHz trên bo mạch \\
     \hline
-    \texttt{reset} & \texttt{C2} & Input & LVCMOS33 & Nút \texttt{CK\_RST} (tích cực thấp) \\
+    \texttt{reset} & \texttt{C2} & Input & LVCMOS33 & Nút nhấn \texttt{CK\_RST} (tích cực thấp) \\
     \hline
-    \texttt{usb\_uart\_rxd / txd} & \texttt{A9 / D10} & In / Out & LVCMOS33 & Mạch USB-UART FTDI \\
+    \texttt{usb\_uart\_rxd, txd} & \texttt{A9, D10} & In / Out & LVCMOS33 & Cầu chuyển đổi USB-UART FTDI \\
     \hline
-    \texttt{dip\_switches\_4bits\_\allowbreak tri\_i[0..3]} & \texttt{A8, C11, C10, A10} & Input & LVCMOS33 & Công tắc \texttt{SW0, SW1, SW2, SW3} \\
+    \texttt{dip\_switches\_4bits\_\allowbreak tri\_i[0..3]} & \texttt{A8, C11, C10, A10} & Input & LVCMOS33 & 4 công tắc gạt \texttt{SW0, SW1, SW2, SW3} \\
     \hline
-    \texttt{led\_4bits\_tri\_o[0..3]} & \texttt{H5, J5, T9, T10} & Output & LVCMOS33 & LED đơn \texttt{LD4, LD5, LD6, LD7} \\
+    \texttt{led\_4bits\_tri\_o[0..3]} & \texttt{H5, J5, T9, T10} & Output & LVCMOS33 & 4 LED đơn xanh lá \texttt{LD4, LD5, LD6, LD7} \\
     \hline
   \end{tabularx}
-  \caption{Ánh xạ 12 chân I/O vật lý trên chip \texttt{xc7a35ticsg324-1L}.}
+  \caption{Ánh xạ đầy đủ 12 chân vật lý trên bo mạch Digilent Arty A7-35T.}
   \label{tab:pin_map}
+\end{table}
+
+\subsection{Thiết kế phần mềm kiểm thử trên Vitis (\texttt{main.c})}
+
+Từ tệp \texttt{design\_1\_wrapper.xsa} xuất ra từ Vivado (đã đính kèm bitstream), em tạo dự án nền tảng \texttt{arty\_iir\_plat} và ứng dụng C độc lập \texttt{iir\_app} chạy trên miền \texttt{standalone\_\allowbreak microblaze\_0}. Chương trình \texttt{main.c} được tổ chức thành bốn bước rõ ràng:
+\begin{enumerate}[leftmargin=1.0cm, itemsep=3pt]
+  \item \textbf{Khởi tạo ngoại vi và nạp hệ số ban đầu:} Cấu hình \texttt{XGpio} với Kênh 1 là ngõ ra 4 LED và Kênh 2 là ngõ vào 4 công tắc; cấu hình \texttt{XTmrCtr} chạy chế độ tự nạp lại liên tục ở 100 MHz. Đọc 4 bit từ \texttt{SW0..SW3}, nếu cả 4 công tắc đang ở mức 0 thì tự động chọn hệ số mặc định $k = 2$ ($\alpha = 0,25$), xuất $k$ ra LED và gọi hàm \texttt{iir\_reset(k)} để bật rồi hạ bit 4 của \texttt{CTRL\_K} nhằm xóa trạng thái tích lũy về 0.
+  \item \textbf{Vòng lặp kiểm thử 20 mẫu và đo chu kỳ AXI:} Với $n = 0..14$ đưa mẫu dương $+1000$, với $n = 15..19$ đổi đột ngột sang mẫu âm $-500$. Ở mỗi mẫu, chương trình đọc giá trị bộ đếm Timer trước và sau cụm 3 lệnh giao tiếp bus (ghi \texttt{X\_IN}, đọc \texttt{Y\_INT}, đọc \texttt{Y\_Q16}) để tính chính xác số chu kỳ AXI. Đồng thời CPU tự tính nghiệm tham chiếu bằng biến \texttt{float y\_sw} rồi nhân với $65536$ để so sánh ngang hàng với ngõ ra phần cứng.
+  \item \textbf{Định dạng in số dấu phẩy tĩnh Q16.16:} Do hàm \texttt{xil\_printf} chuẩn của Xilinx không hỗ trợ định dạng \texttt{\%f} để tiết kiệm BRAM, em viết hàm \texttt{print\_fixed\_q16()} kiểm tra dấu âm, lấy trị tuyệt đối \texttt{abs\_val}, dịch phải 16 bit lấy phần nguyên và dùng phép tính số nguyên \texttt{((abs\_val \& 0xFFFF) * 1000) {>}{>} 16} để in ra đủ 3 chữ số thập phân.
+  \item \textbf{Vòng lặp theo dõi công tắc thời gian thực:} Sau khi in xong bảng 20 mẫu, CPU liên tục quét 4 công tắc \texttt{SW0..SW3} và xuất trực tiếp ra 4 LED \texttt{LD4..LD7}. Mỗi khi phát hiện trạng thái công tắc thay đổi so với trước đó, chương trình cập nhật hệ số $k$ mới xuống thanh ghi \texttt{CTRL\_K} qua \texttt{iir\_reset()} và gửi dòng thông báo lên Serial Terminal.
+\end{enumerate}
+
+% ==============================================================================
+% CHUONG 4: MO PHONG, TRIEN KHAI VA KET QUA
+% ==============================================================================
+\newchapter{MÔ PHỎNG, TRIỂN KHAI VÀ KẾT QUẢ}
+
+\subsection{Mô phỏng kiểm tra trên Vivado Simulator}
+
+\subsubsection{Kịch bản kiểm thử của \texttt{tb\_iir\_ip}}
+
+Trước khi ghép vào Block Design và nạp lên kit, em viết tệp testbench \texttt{tb\_iir\_ip.v} chạy độc lập với module đỉnh \texttt{iir\_ip} ở xung nhịp 100 MHz (chu kỳ 10 ns). Testbench xây dựng sẵn hai tác vụ \texttt{axi\_write()} và \texttt{axi\_read()} bám đúng cơ chế bắt tay \texttt{VALID/READY} của AXI4-Lite và tự tính song song mô hình chuẩn 33 bit Q17.16 để tự động tăng biến \texttt{errors} nếu sai lệch dù chỉ 1 bit. Kịch bản kiểm tra chạy qua 3 pha liên tiếp trong tổng thời gian 2\,445 ns:
+\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
+  \item \textbf{Pha 1 -- Reset phần cứng và khởi tạo ($0 \to 200\text{ ns}$):} Giữ \texttt{aresetn = 0} trong 100 ns, sau đó ghi \texttt{0x12} rồi \texttt{0x02} vào \texttt{CTRL\_K} để đặt $k = 2$ ($\alpha = 0,25$) và xóa sạch trạng thái \texttt{y\_state}.
+  \item \textbf{Pha 2 -- Đáp ứng 20 mẫu hai cực tính ($200 \to 2\,240\text{ ns}$):} Ghi lần lượt 15 mẫu $x = +1000$ và 5 mẫu $x = -500$ vào \texttt{0x00}, sau mỗi mẫu đọc lại cả \texttt{Y\_INT (0x08)} và \texttt{Y\_Q16 (0x0C)} để đối chiếu với mô hình chuẩn.
+  \item \textbf{Pha 3 -- Xóa mềm và đổi hệ số $k = 3$ ($2\,240 \to 2\,445\text{ ns}$):} Ghi \texttt{0x13} rồi \texttt{0x03} vào \texttt{CTRL\_K}, đọc xác nhận \texttt{Y\_Q16 == 0}, sau đó bơm mẫu $x = 1000$ và kiểm tra \texttt{Y\_INT == 125} ($1000 \times 2^{-3}$).
+\end{itemize}
+
+\subsubsection{Kết quả mô phỏng và phân tích dạng sóng}
+
+Khi chạy trên Vivado Simulator (XSim v2025.2), cửa sổ Tcl Console in đúng toàn bộ 20 mẫu kiểm thử, xác nhận đạt pha Soft-Reset sang $k = 3$ và kết thúc bằng dòng \texttt{KET QUA: TAT CA DUNG} với \texttt{errors = 0}. Hình~\ref{fig:sim_waveform} là ảnh chụp dạng sóng mô phỏng toàn bộ quá trình từ 0 đến 2\,445 ns, trong đó các tín hiệu \texttt{x\_in\_sample} và \texttt{rd\_y\_int} được chuyển sang hệ thập phân có dấu và chế độ hiển thị Analog để dễ quan sát dạng tín hiệu.
+
+\begin{figure}[H]
+  \centering
+  \safeimage{width=0.96\textwidth}{sim_waveform.png}{Dạng sóng mô phỏng Behavioral Simulation của tb\_iir\_ip trên Vivado XSim}
+  \caption{Dạng sóng mô phỏng hành vi của khối \texttt{iir\_ip} trên Vivado Simulator từ 0 đến 2\,445 ns.}
+  \label{fig:sim_waveform}
+\end{figure}
+
+Nhìn trên Hình~\ref{fig:sim_waveform} thấy rất rõ đường đáp ứng của \texttt{rd\_y\_int}: trong 15 mẫu đầu ($n = 0..14$, $x = +1000$), đường cong tăng đều theo quy luật hàm mũ từ 0 lên 986; sang mẫu $n = 15$ khi đầu vào nhảy về $-500$, ngõ ra giảm mượt qua 0 xuống $-148$ tại $n = 19$; đến cuối mô phỏng khi ghi xung xóa mềm, \texttt{rd\_y\_int} lập tức tụt thẳng về 0 rồi tăng lên 125 ở mẫu kế tiếp với $k = 3$. Bảng~\ref{tab:xsim_points} trích lại các mốc giá trị chính thu được từ mô phỏng XSim.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|M{2.6cm}|M{1.8cm}|M{2.2cm}|M{2.8cm}|M{2.4cm}|C|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Mốc kiểm tra} & \textbf{$x[n]$} & \textbf{\texttt{rd\_y\_int}} & \textbf{\texttt{rd\_y\_q16}} & \textbf{Giá trị thực} & \textbf{Kết quả} \\
+    \hline
+    $n = 0$ ($k = 2$) & $+1000$ & 250 & 16\,384\,000 & $250,000$ & Đúng \\
+    \hline
+    $n = 1$ ($k = 2$) & $+1000$ & 437 & 28\,672\,000 & $437,500$ & Đúng \\
+    \hline
+    $n = 5$ ($k = 2$) & $+1000$ & 822 & 53\,872\,000 & $822,021$ & Đúng \\
+    \hline
+    $n = 14$ ($k = 2$) & $+1000$ & 986 & 64\,660\,210 & $986,636$ & Đúng \\
+    \hline
+    $n = 15$ ($k = 2$) & $-500$ & 614 & 40\,303\,157 & $614,977$ & Đúng \\
+    \hline
+    $n = 18$ ($k = 2$) & $-500$ & $-30$ & $-1\,941\,107$ & $-29,618$ & Đúng \\
+    \hline
+    $n = 19$ ($k = 2$) & $-500$ & $-148$ & $-9\,647\,831$ & $-147,214$ & Đúng \\
+    \hline
+    Soft-Reset ($k = 3$) & $+1000$ & 125 & 8\,192\,000 & $125,000$ & Đúng \\
+    \hline
+  \end{tabularx}
+  \caption{Các mốc giá trị kiểm chứng chính từ mô phỏng \texttt{tb\_iir\_ip} trên Vivado XSim.}
+  \label{tab:xsim_points}
+\end{table}
+
+\subsection{Tổng hợp, đặt đi dây và các vấn đề gặp phải}
+
+Sau khi mô phỏng đạt toàn bộ kịch bản, em chạy đầy đủ chuỗi bước trên Vivado 2025.2 gồm Run Synthesis, Run Implementation và Generate Bitstream để tạo tệp \texttt{design\_1\_wrapper.bit}, sau đó xuất tệp \texttt{design\_1\_wrapper.xsa} sang Vitis. Trong quá trình làm từ đầu đến lúc chạy ổn định trên kit, em gặp và xử lý 5 vấn đề kỹ thuật thực tế được tổng hợp ở Bảng~\ref{tab:issues}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|P{3.6cm}|P{4.4cm}|L|}
+    \hline
+    \rowcolor{tblhead}
+    \textbf{Vấn đề gặp phải} & \textbf{Nguyên nhân} & \textbf{Cách khắc phục} \\
+    \hline
+    Build Platform lỗi \texttt{*.c: Invalid argument} trên Vitis Windows & Tệp \texttt{Makefile} tự sinh của Vivado IP dùng ký tự đại diện \texttt{*.c} & Sửa \texttt{Makefile} ghi tường minh \texttt{iir\_ip.c} và \texttt{iir\_ip\_selftest.c} \\
+    \hline
+    Hàm tự kiểm tra IP mặc định báo lỗi ở \texttt{0x08}, \texttt{0x0C} & Mẫu tự sinh ghi rồi đọc lại cả 4 thanh ghi, nhưng \texttt{0x08/0x0C} chỉ đọc & Viết lại \texttt{iir\_ip\_selftest.c} và \texttt{tb\_iir\_ip.v} kiểm tra đúng đáp ứng lọc Q16.16 \\
+    \hline
+    Trộn phép gán blocking \texttt{=} trong khối \texttt{always @(posedge)} & Khai báo các biến trung gian 33 bit dạng \texttt{reg} bên trong khối đồng bộ & Tách toàn bộ \texttt{x\_q16, y\_ext, diff, y\_next} thành \texttt{wire} tổ hợp bên ngoài, bỏ \texttt{slv\_reg2/3} thừa \\
+    \hline
+    Lệch 1 đơn vị giữa \texttt{HW y\_int} và \texttt{HW y\_real} ở mẫu âm & Cắt 16 bit cao số bù 2 làm tròn xuống ($\lfloor -29,618 \rfloor = -30$) & Kiểm chứng khớp với XSim và giữ nguyên chuẩn bù 2 phần cứng, giải thích rõ trong báo cáo \\
+    \hline
+    \texttt{xil\_printf} không hỗ trợ định dạng \texttt{\%f} & Thư viện in tối giản của Xilinx lược bỏ phần dấu phẩy động để nhẹ BRAM & Viết hàm \texttt{print\_fixed\_q16()} tách phần nguyên và nhân 1000 dịch phải 16 bit bằng số nguyên \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp các lỗi và vấn đề thực tế gặp phải cùng cách khắc phục.}
+  \label{tab:issues}
 \end{table}
 
 \subsection{Kiểm thử trên kit Arty A7-35T}
 
-\subsubsection{Cách thực hiện}
+\subsubsection{Cách kết nối và nạp chạy chương trình}
 
-Sau khi xuất file phần cứng \texttt{design\_1\_wrapper.xsa} (có kèm bitstream) sang Vitis, em tạo Platform \texttt{arty\_iir\_plat} và ứng dụng \texttt{iir\_app}. Các bước chạy thử trên mạch gồm:
-\begin{enumerate}[leftmargin=1.1cm, itemsep=2pt]
-  \item Cắm cáp Micro-USB nối kit Arty A7-35T với máy tính, kiểm tra jumper nguồn \texttt{JP2} ở vị trí \texttt{USB} và đèn nguồn đỏ \texttt{LD11} sáng.
-  \item Gạt 4 công tắc \texttt{SW0..SW3} về mức 0 (\texttt{0000}) để lúc khởi động chương trình lấy hệ số mặc định $k = 2$.
-  \item Mở cửa sổ Serial Terminal trên Vitis chọn cổng \texttt{COM20 (FTDI)}, tốc độ \texttt{9600 baud}.
-  \item Nhấn \textbf{Run} để nạp bitstream và chạy file \texttt{iir\_app.elf}; kiểm tra đèn xanh \texttt{LD8} (\texttt{DONE}) sáng, theo dõi bảng 20 mẫu in ra Terminal rồi gạt thử các tổ hợp công tắc \texttt{SW0..SW3} để quan sát đèn LED và log cập nhật $k$.
-\end{enumerate}
+Quy trình chạy kiểm thử trên bo mạch Digilent Arty A7-35T gồm bốn bước đơn giản: đầu tiên nối cáp Micro-USB từ máy tính vào cổng \texttt{J10} của bo mạch (đảm bảo jumper nguồn \texttt{JP2} cắm vị trí \texttt{USB} và đèn nguồn đỏ \texttt{LD11} sáng); tiếp theo gạt cả 4 công tắc \texttt{SW0..SW3} xuống mức 0 để lấy hệ số mặc định $k = 2$; sau đó mở cửa sổ Serial Terminal ngay trên Vitis chọn cổng \texttt{COM20 (FTDI)} ở tốc độ 9600 baud (8N1); cuối cùng nhấn nút \textbf{Run} trên Vitis để nạp \texttt{design\_1\_wrapper.bit} xuống chip FPGA (đèn xanh \texttt{LD8 DONE} sáng lên) và khởi chạy \texttt{iir\_app.elf}.
 
-\subsubsection{Quan sát kết quả qua UART và công tắc -- LED}
+\subsubsection{Kết quả kiểm thử UART và công tắc -- LED thực tế}
 
-Hình~\ref{fig:uart_test_k2} và Hình~\ref{fig:uart_sw_update} là ảnh chụp thực tế màn hình Serial Terminal khi chạy trên kit.
+Hình~\ref{fig:uart_test_k2} và Hình~\ref{fig:uart_sw_update} ghi lại trực tiếp màn hình Serial Terminal trong quá trình chạy thật trên kit Arty A7-35T (video quay trọn vẹn quá trình nạp từ Vitis, hiện bảng 20 mẫu và gạt công tắc đổi LED cũng đã được đính kèm trong kho GitHub của đề tài).
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.88\textwidth}{uart_test_k2.jpg}{Bảng kiểm thử 20 mẫu trên COM20 với k = 2}
-  \caption{Kết quả kiểm thử 20 mẫu của khối \texttt{iir\_ip} in ra qua cổng \texttt{COM20} ($k = 2$).}
+  \safeimage{width=0.78\textwidth}{uart_test_k2.jpg}{Kết quả bảng kiểm thử 20 mẫu trên COM20 với k = 2}
+  \caption{Kết quả kiểm thử 20 mẫu của khối \texttt{iir\_ip} trên cổng nối tiếp \texttt{COM20} ($k = 2$).}
   \label{fig:uart_test_k2}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.88\textwidth}{uart_sw_update.jpg}{Log cập nhật hệ số k = 2 và k = 3 trên COM20}
-  \caption{Thông báo cập nhật hệ số $k$ theo thời gian thực khi gạt công tắc trên kit.}
+  \safeimage{width=0.78\textwidth}{uart_sw_update.jpg}{Nhật ký cập nhật hệ số k = 2 và k = 3 thời gian thực trên COM20}
+  \caption{Thông báo cập nhật hệ số $k$ theo thời gian thực trên Terminal khi gạt công tắc.}
   \label{fig:uart_sw_update}
 \end{figure}
 
-Nhìn vào bảng số liệu trên Hình~\ref{fig:uart_test_k2}, trong 15 mẫu đầu ($x = 1000$) ngõ ra tăng đều từ \texttt{250.000} lên \texttt{986.636}, còn 5 mẫu sau ($x = -500$) giảm dần xuống \texttt{-147.214}. Cột phần cứng \texttt{HW y\_real} trùng với cột tính bằng phần mềm \texttt{SW ref} tới 3 chữ số sau dấu phẩy trên cả 20 dòng. Riêng hai mẫu âm $n = 18, 19$, cột \texttt{HW y\_int} hiện \texttt{-30} và \texttt{-148} trong khi \texttt{HW y\_real} hiện \texttt{-29.618} và \texttt{-147.214}, đúng như quy tắc làm tròn xuống của số âm bù 2 khi cắt 16 bit cao đã nêu ở Chương 2.
+Đối chiếu bảng số liệu trên Hình~\ref{fig:uart_test_k2} với kết quả mô phỏng ở Bảng~\ref{tab:xsim_points}, toàn bộ 20 mẫu từ $n = 0$ đến $n = 19$ trùng khớp hoàn toàn tới từng chữ số. Ở 15 mẫu đầu ($x = +1000$), ngõ ra \texttt{HW y\_real} tăng từ \texttt{250.000} lên \texttt{986.636}; ở 5 mẫu sau ($x = -500$), ngõ ra giảm mượt từ \texttt{614.977} xuống \texttt{-147.214}. Cột phần cứng \texttt{HW y\_real} khớp với cột mô hình tham chiếu \texttt{SW ref} (\texttt{float}) tới cả 3 chữ số thập phân (sai số lượng tử hóa nội tại tối đa chỉ $2\text{ LSB} \approx 3,05 \times 10^{-5}$). Ở hai mẫu âm $n = 18, 19$, cột \texttt{HW y\_int} trả về \texttt{-30} và \texttt{-148} khớp tuyệt đối với kết quả XSim.
 
-Thời gian đo bằng \texttt{axi\_timer\_0} ổn định ở mức \textbf{144 -- 145 chu kỳ clock} ($\approx 1.45\,\mu\text{s}$ ở 100 MHz). Đây là tổng thời gian cho cả cụm 4 lệnh truy xuất bus AXI của CPU (ghi \texttt{X\_IN}, đọc \texttt{Y\_INT}, đọc \texttt{Y\_Q16} và đọc thanh ghi Timer qua \texttt{axi\_smc}), còn riêng phép tính bên trong lõi \texttt{iir\_ip} chỉ tốn 1 chu kỳ (10 ns).
+Cột \texttt{Chu ky AXI} đo bằng \texttt{axi\_timer\_0} ổn định ở \textbf{144 -- 145 chu kỳ} ($\approx 1,45\,\mu\text{s}$ tại xung nhịp 100 MHz). Giá trị này bao gồm trọn vẹn 4 thao tác truy xuất qua cầu nối \texttt{AXI SmartConnect} của MicroBlaze (1 lệnh ghi \texttt{X\_IN}, 2 lệnh đọc \texttt{Y\_INT} và \texttt{Y\_Q16}, cộng thêm độ trễ hàm đọc thanh ghi Timer), còn bản thân lõi tính toán trong \texttt{iir\_ip} chỉ mất đúng 1 chu kỳ 10 ns.
 
-Ở Hình~\ref{fig:uart_sw_update}, khi gạt công tắc sang \texttt{0x2} và \texttt{0x3}, Terminal lập tức báo cập nhật $k = 2$ và $k = 3$. Hình~\ref{fig:kit_photos} chụp thực tế bo mạch Arty A7-35T ở hai trạng thái gạt công tắc khác là \texttt{SW3..SW0 = 1001} ($k = 9$) và \texttt{1101} ($k = 13$): cả hai đèn \texttt{POWER (LD11)} và \texttt{DONE (LD8)} đều sáng, còn 4 đèn LED đơn \texttt{LD7..LD4} sáng đúng theo vị trí cần gạt.
+Ở Hình~\ref{fig:uart_sw_update}, sau khi in xong bảng kiểm thử, việc gạt công tắc sang \texttt{SW = 0x2} và \texttt{SW = 0x3} được CPU phát hiện ngay lập tức và in dòng xác nhận đổi hệ số $k$. Tiếp tục kiểm tra ở hai cấu hình công tắc khác trên bo mạch thật (Hình~\ref{fig:kit_photos}): khi gạt \texttt{SW3..SW0 = 1001} ($k = 9$), hai đèn \texttt{LD7} và \texttt{LD4} sáng; khi gạt \texttt{SW3..SW0 = 1101} ($k = 13$), ba đèn \texttt{LD7}, \texttt{LD6} và \texttt{LD4} sáng đúng theo trọng số nhị phân từ trái qua phải, cùng đèn nguồn \texttt{LD11} và đèn \texttt{DONE LD8} sáng ổn định.
 
 \begin{figure}[H]
   \centering
@@ -818,18 +790,18 @@ Thời gian đo bằng \texttt{axi\_timer\_0} ổn định ở mức \textbf{144
     \caption{\texttt{SW3..SW0 = 1101} ($k = 13$): \texttt{LD7}, \texttt{LD6} và \texttt{LD4} sáng.}
     \label{fig:kit_13}
   \end{subfigure}
-  \caption{Trạng thái công tắc gạt và LED hiển thị thực tế trên kit Arty A7-35T.}
+  \caption{Hình ảnh hoạt động thực tế của công tắc gạt và LED trên kit Arty A7-35T.}
   \label{fig:kit_photos}
 \end{figure}
 
-\subsection{Tài nguyên và timing}
+\subsection{Tài nguyên, định thời và công suất}
 
-Sau khi chạy xong Implementation trên Vivado 2025.2, mức sử dụng tài nguyên của toàn hệ thống (Hình~\ref{fig:vivado_summary}) và của riêng khối \texttt{iir\_ip\_0} được tổng hợp trong Bảng~\ref{tab:utilization}.
+Sau khi hoàn tất đặt linh kiện và đi dây trên Vivado 2025.2, biểu đồ mức độ sử dụng tài nguyên của toàn hệ thống được thể hiện tại Hình~\ref{fig:vivado_summary}, còn số liệu chi tiết tách riêng khối \texttt{iir\_ip\_0} so với toàn hệ thống được tổng hợp ở Bảng~\ref{tab:utilization}.
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.82\textwidth}{vivado_summary.png}{Biểu đồ Post-Implementation Utilization trên Vivado}
-  \caption{Biểu đồ tỉ lệ tài nguyên sử dụng sau Implementation trên Vivado.}
+  \safeimage{width=0.74\textwidth}{vivado_summary.png}{Biểu đồ Post-Implementation Utilization trên Vivado 2025.2}
+  \caption{Biểu đồ tỉ lệ tài nguyên chiếm dụng sau đặt và đi dây (\textit{Post-Implementation Utilization}).}
   \label{fig:vivado_summary}
 \end{figure}
 
@@ -839,79 +811,85 @@ Sau khi chạy xong Implementation trên Vivado 2025.2, mức sử dụng tài n
   \begin{tabularx}{\textwidth}{|L|M{2.6cm}|M{2.4cm}|M{2.4cm}|M{2.1cm}|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Tài nguyên} & \textbf{Riêng \texttt{iir\_ip\_0}} & \textbf{Toàn hệ thống} & \textbf{Khả dụng} & \textbf{Tỉ lệ} \\
+    \textbf{Tài nguyên (XC7A35T)} & \textbf{Riêng \texttt{iir\_ip\_0}} & \textbf{Toàn hệ thống} & \textbf{Khả dụng} & \textbf{Tỉ lệ toàn mạch} \\
     \hline
-    Slice LUTs & 162 (0.78\%) & 2\,195 & 20\,800 & 10.55\% \\
+    Slice LUTs (tổng) & 162 (0,78\%) & 2\,195 & 20\,800 & 10,55\% \\
     \hline
-    Slice Registers (FF) & 110 (0.26\%) & 2\,096 & 41\,600 & 5.04\% \\
+    Slice Registers (Flip-Flop) & 110 (0,26\%) & 2\,096 & 41\,600 & 5,04\% \\
     \hline
-    Register as Latch & 0 & 0 & 41\,600 & 0.00\% \\
+    Register as Latch & 0 (0,00\%) & 0 & 41\,600 & 0,00\% \\
     \hline
-    CARRY4 & 16 & 102 & 8\,150 & 1.25\% \\
+    Chuỗi cộng \texttt{CARRY4} & 16 (0,20\%) & 102 & 8\,150 & 1,25\% \\
     \hline
-    Block RAM (RAMB36E1) & 0 & 16 & 50 & 32.00\% \\
+    Block RAM (RAMB36E1) & 0 (0,00\%) & 16 & 50 & 32,00\% \\
     \hline
-    DSP48E1 & 0 & 0 & 90 & 0.00\% \\
+    DSP48E1 & 0 (0,00\%) & 0 & 90 & 0,00\% \\
     \hline
-    Bonded IOB / MMCM & 0 / 0 & 12 / 1 & 210 / 5 & 5.71\% / 20\% \\
+    Chân I/O (Bonded IOB) & 0 & 12 & 210 & 5,71\% \\
+    \hline
+    MMCM / \texttt{BUFGCTRL} & 0 / 0 & 1 / 4 & 5 / 32 & 20\% / 12,5\% \\
     \hline
   \end{tabularx}
-  \caption{Thống kê tài nguyên của riêng khối \texttt{iir\_ip\_0} và toàn hệ thống.}
+  \caption{Thống kê tài nguyên chiếm dụng của riêng khối \texttt{iir\_ip\_0} và toàn hệ thống.}
   \label{tab:utilization}
 \end{table}
 
-Có thể thấy riêng khối lọc \texttt{iir\_ip\_0} rất gọn: chỉ dùng 162 LUT, 110 Flip-Flop, 16 khối \texttt{CARRY4} cho phép cộng/trừ 33-bit và không tốn khối DSP hay Latch nào.
+Nhìn vào Bảng~\ref{tab:utilization}, riêng khối lọc \texttt{iir\_ip\_0} chiếm tài nguyên rất ít: chỉ 162 LUT (0,78\%), 110 Flip-Flop (0,26\%), 16 khối \texttt{CARRY4} cho bộ trừ và bộ cộng 33 bit, không tạo ra Latch và dùng đúng 0 khối DSP48E1 như mục tiêu đặt ra. Toàn bộ hệ thống SoC MicroBlaze cũng chỉ chiếm 10,55\% LUT và 5,04\% Flip-Flop, để dư gần 90\% không gian logic của chip cho các mở rộng về sau.
 
-Về timing ở xung nhịp 100 MHz (chu kỳ 10 ns), báo cáo \texttt{timing\_summary\_routed.rpt} cho thấy toàn bộ 5\,780 đường tín hiệu đều đạt (Bảng~\ref{tab:timing}), với \texttt{WNS = +2.121 ns} (tương ứng tần số chạy tối đa lý thuyết khoảng 126.9 MHz) và \texttt{WHS = +0.040 ns}. Báo cáo công suất ước lượng tổng công suất trên chip là \textbf{0.196 W} (0.134 W công suất động và 0.062 W công suất tĩnh, nhiệt độ tiếp giáp $25.9^\circ\text{C}$). Kiểm tra DRC báo 0 lỗi, chỉ còn 2 cảnh báo thông thường là \texttt{CFGBVS-1} và \texttt{RTSTAT-10} nên sinh bitstream bình thường.
+Về định thời ở tần số 100 MHz ($T_{\text{clk}} = 10\text{ ns}$), báo cáo \texttt{design\_1\_wrapper\_timing\_\allowbreak summary\_routed.rpt} xác nhận toàn bộ hệ thống đạt trạng thái \textbf{\color{hvgreen}MET (PASS)} không có bất kỳ đường lỗi nào (Bảng~\ref{tab:timing}). Với $\text{WNS} = +2,121\text{ ns}$ trên miền xung nhịp chính, tần số hoạt động cực đại lý thuyết của toàn hệ thống đạt:
+\begin{equation}
+  F_{\max} = \frac{1000}{10 - 2,121} \approx 126,92\text{ MHz}
+  \label{eq:ch4_fmax}
+\end{equation}
 
 \begin{table}[H]
   \centering
   \small
-  \begin{tabularx}{\textwidth}{|P{4.7cm}|M{2.6cm}|M{1.9cm}|M{1.9cm}|C|}
+  \begin{tabularx}{\textwidth}{|P{4.5cm}|M{2.4cm}|M{1.8cm}|M{1.8cm}|M{1.8cm}|C|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Miền xung nhịp} & \textbf{Tần số (Chu kỳ)} & \textbf{WNS} & \textbf{WHS} & \textbf{Lỗi timing} \\
+    \textbf{Miền xung nhịp} & \textbf{Tần số ($T$)} & \textbf{WNS} & \textbf{WHS} & \textbf{WPWS} & \textbf{Trạng thái} \\
     \hline
-    \texttt{clk\_out1\_design\_1\_\allowbreak clk\_wiz\_1\_0} & 100.0 MHz (10.0 ns) & $+2.121$ ns & $+0.040$ ns & 0 / 5\,780 \\
+    \texttt{clk\_out1\_design\_1\_\allowbreak clk\_wiz\_1\_0} & 100,0 MHz (10,0 ns) & $+2,121$ ns & $+0,040$ ns & $+3,750$ ns & {\bfseries\color{hvgreen}MET} (0/5\,780) \\
     \hline
-    \texttt{mdm\_1/.../DRCK} (JTAG) & 30.0 MHz (33.3 ns) & $+13.628$ ns & $+0.114$ ns & 0 / 222 \\
+    \texttt{mdm\_1/.../DRCK} & 30,0 MHz (33,3 ns) & $+13,628$ ns & $+0,114$ ns & $+15,686$ ns & {\bfseries\color{hvgreen}MET} (0/222) \\
+    \hline
+    \texttt{mdm\_1/.../UPDATE} & 30,0 MHz (33,3 ns) & $+11,169$ ns & $+0,279$ ns & $+16,166$ ns & {\bfseries\color{hvgreen}MET} (0/46) \\
     \hline
   \end{tabularx}
-  \caption{Tóm tắt kết quả timing sau đi dây trên Vivado.}
+  \caption{Tóm tắt kết quả phân tích định thời (Timing Summary) sau khi đặt và đi dây.}
   \label{tab:timing}
 \end{table}
 
+Theo báo cáo công suất sau đi dây (\texttt{design\_1\_wrapper\_power\_routed.rpt}) ở nhiệt độ môi trường $25,0^\circ\text{C}$, tổng công suất tiêu thụ trên chip là \textbf{0,196 W} (196 mW), trong đó công suất tĩnh là 0,062 W (32\%) và công suất động là 0,134 W (68\%, chủ yếu nằm ở khối tạo xung MMCM chiếm 0,106 W; phần logic và tín hiệu chỉ chiếm 0,013 W). Nhiệt độ tiếp giáp ước tính là $25,9^\circ\text{C}$, rất mát so với ngưỡng môi trường tối đa $99,1^\circ\text{C}$. Báo cáo kiểm tra quy tắc thiết kế (DRC) ghi nhận \textbf{0 lỗi}, chỉ còn 2 cảnh báo nhẹ là \texttt{CFGBVS-1} và \texttt{RTSTAT-10}.
+
 \subsection{Tổng hợp kết quả kiểm thử}
 
-Bảng~\ref{tab:summary_test} đối chiếu các mốc giá trị chính giữa mô phỏng XSim, chạy thật trên kit Arty A7-35T và mô hình phần mềm \texttt{float} ở $k = 2$, kèm kết quả kiểm tra ngoại vi Switch -- LED.
+Bảng~\ref{tab:final_check} tổng hợp 6 kịch bản kiểm thử chính đã thực hiện trên cả mô phỏng Vivado XSim lẫn thực tế bo mạch Arty A7-35T. Tất cả các hạng mục từ khởi động, lọc đáp ứng tăng/giảm, đo hiệu năng AXI đến điều khiển công tắc -- LED đều đạt đúng yêu cầu đề ra.
 
 \begin{table}[H]
   \centering
   \small
-  \begin{tabularx}{\textwidth}{|M{2.8cm}|M{2.2cm}|M{2.2cm}|M{2.2cm}|M{2.2cm}|C|}
+  \begin{tabularx}{\textwidth}{|M{0.9cm}|P{3.6cm}|L|M{1.8cm}|}
     \hline
     \rowcolor{tblhead}
-    \textbf{Hạng mục / Mẫu} & \textbf{Đầu vào} & \textbf{XSim} & \textbf{Kit (y\_int)} & \textbf{Kit (y\_real)} & \textbf{SW ref / Đánh giá} \\
+    \textbf{TT} & \textbf{Kịch bản kiểm thử} & \textbf{Quan sát thực tế trên XSim / UART / Kit} & \textbf{Kết quả} \\
     \hline
-    Mẫu $n = 0$ & $+1000$ & 250 & 250 & 250.000 & 250.000 (Khớp) \\
+    1 & Mô phỏng \texttt{tb\_iir\_ip} trên Vivado XSim & Đủ 20 mẫu $k = 2$ và pha Soft-Reset $k = 3$ ($1000 \to 125$), \texttt{errors = 0}, in \texttt{KET QUA: TAT CA DUNG}. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
-    Mẫu $n = 1$ & $+1000$ & 437 & 437 & 437.500 & 437.500 (Khớp) \\
+    2 & Nạp bitstream và khởi chạy trên Arty A7-35T (\texttt{SW = 0000}) & Đèn \texttt{LD11} và \texttt{LD8 (DONE)} sáng; hệ thống tự lấy mặc định $k = 2$ ($\alpha = 0,25$) và in đủ bảng qua \texttt{COM20}. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
-    Mẫu $n = 14$ & $+1000$ & 986 & 986 & 986.636 & 986.636 (Khớp) \\
+    3 & Đáp ứng tăng ($n = 0..14$, $x = +1000$) & Ngõ ra tăng mượt từ \texttt{250.000} lên \texttt{986.636}, \texttt{HW y\_real} khớp 100\% với \texttt{SW ref} tới 3 chữ số thập phân. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
-    Mẫu $n = 15$ & $-500$ & 614 & 614 & 614.977 & 614.977 (Khớp) \\
+    4 & Đáp ứng đảo chiều ($n = 15..19$, $x = -500$) & Ngõ ra giảm mượt từ \texttt{614.977} xuống \texttt{-147.214}; \texttt{HW y\_int} ra \texttt{-30, -148} khớp đúng XSim và bù 2. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
-    Mẫu $n = 18$ & $-500$ & $-30$ & $-30$ & $-29.618$ & $-29.618$ (Khớp) \\
+    5 & Đo chu kỳ giao tiếp AXI bằng \texttt{axi\_timer\_0} & Ổn định ở \texttt{144 -- 145} chu kỳ clock ($\approx 1,45\,\mu\text{s}$ ở 100 MHz) cho cụm ghi \texttt{X\_IN} và đọc \texttt{Y\_INT/Y\_Q16}. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
-    Mẫu $n = 19$ & $-500$ & $-148$ & $-148$ & $-147.214$ & $-147.214$ (Khớp) \\
-    \hline
-    Gạt \texttt{SW = 1001} & $k = 9$ & -- & \multicolumn{2}{c|}{LED \texttt{LD7, LD4} sáng (\texttt{1001})} & Đạt \\
-    \hline
-    Gạt \texttt{SW = 1101} & $k = 13$ & -- & \multicolumn{2}{c|}{LED \texttt{LD7, LD6, LD4} sáng (\texttt{1101})} & Đạt \\
+    6 & Gạt \texttt{SW3..SW0} thực tế (\texttt{0x2}, \texttt{0x3}, \texttt{1001}, \texttt{1101}) & Đèn \texttt{LD7..LD4} sáng khớp đúng mã nhị phân ($k = 9$: \texttt{LD7, LD4}; $k = 13$: \texttt{LD7, LD6, LD4}) và UART báo đổi $k$. & {\bfseries\color{hvgreen}Đạt} \\
     \hline
   \end{tabularx}
-  \caption{Tổng hợp kết quả đối chiếu giữa mô phỏng XSim và chạy thực tế trên kit.}
-  \label{tab:summary_test}
+  \caption{Tổng hợp kết quả kiểm thử chức năng trên mô phỏng và kit Arty A7-35T.}
+  \label{tab:final_check}
 \end{table}
 
 % ==============================================================================
@@ -921,55 +899,67 @@ Bảng~\ref{tab:summary_test} đối chiếu các mốc giá trị chính giữa
 
 \subsection{Kết quả đạt được}
 
-Qua quá trình thực hiện đề tài, em đã hoàn thành các nội dung đặt ra từ khâu thiết kế RTL đến chạy kiểm chứng trên mạch thật:
+Sau thời gian tìm hiểu và thực hiện đề tài, em đã hoàn thành các mục tiêu đặt ra ban đầu cho khối IP bộ lọc số IIR bậc 1 (\texttt{iir\_ip}) trên FPGA Arty A7-35T:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-  \item Thiết kế và đóng gói thành công khối IP bộ lọc số IIR bậc 1 (\texttt{iir\_ip}) giao tiếp AXI4-Lite, dùng định dạng Q16.16 mở rộng 33-bit chống tràn và thay phép nhân bằng dịch phải số học nên không tốn khối DSP nào (chỉ chiếm 162 LUTs và 110 FFs).
-  \item Viết testbench kiểm tra \texttt{tb\_iir\_ip.v} chạy đạt 100\% trên Vivado XSim (\texttt{KET QUA: TAT CA DUNG}), đồng thời xử lý được lỗi \texttt{Makefile} driver khi dựng Platform trên Vitis Windows.
-  \item Tích hợp hoàn chỉnh hệ thống MicroBlaze 100 MHz trên kit Arty A7-35T, đạt timing (\texttt{WNS = +2.121 ns}), chạy kiểm thử thực tế qua UART khớp 3 chữ số thập phân so với tính toán \texttt{float} và điều khiển hệ số $k$ qua công tắc \texttt{SW0..SW3} hiển thị đúng trên LED \texttt{LD4..LD7}.
+  \item Thiết kế và đóng gói thành công khối IP ngoại vi AXI4-Lite \texttt{iir\_ip} thực hiện phương trình $y[n] = y[n-1] + 2^{-k}(x[n] - y[n-1])$ bằng định dạng dấu phẩy tĩnh \texttt{Q16.16} kết hợp đường tính toán mở rộng 33 bit chống tràn phép trừ.
+  \item Kiểm tra mô phỏng đạt toàn bộ kịch bản trên Vivado Simulator (\texttt{KET QUA: TAT CA DUNG}, 0 lỗi) với cả đáp ứng bậc thang hai chiều và chức năng xóa mềm đổi hệ số $k$.
+  \item Tích hợp hoàn chỉnh hệ thống MicroBlaze 100 MHz trên kit Arty A7-35T: riêng khối \texttt{iir\_ip\_0} chỉ tốn 162 LUT (0,78\%), 110 Flip-Flop (0,26\%), 0 DSP và 0 Latch; toàn mạch đạt Timing MET với $\text{WNS} = +2,121\text{ ns}$ ($F_{\max} \approx 126,92\text{ MHz}$), công suất tiêu thụ 0,196 W và 0 lỗi DRC.
+  \item Sửa hoàn chỉnh lỗi \texttt{Makefile} driver trên Vitis Windows và chạy kiểm nghiệm thành công trên mạch thật: kết quả 20 mẫu qua UART \texttt{COM20} trùng khớp tới 3 chữ số thập phân với mô hình \texttt{float}, thời gian giao tiếp AXI ổn định 144--145 chu kỳ và tương tác công tắc -- LED phản hồi chính xác.
 \end{itemize}
 
 \subsection{Hạn chế}
 
-Bên cạnh những phần đã chạy ổn định, bài làm hiện vẫn còn vài hạn chế:
+Khi trực tiếp nạp chạy thử trên kit, bài làm vẫn còn một số hạn chế nhất định:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-  \item Ở vòng lặp \texttt{while(1)} trong \texttt{main.c}, khi gạt công tắc đổi sang hệ số $k$ mới, chương trình mới chỉ reset IP và in thông báo chứ chưa tự chạy lại bảng 20 mẫu để xem ngay đáp ứng mới trên Terminal (muốn xem bảng với $k$ mới cần bấm Run lại khi đã gạt sẵn Switch).
-  \item Thanh ghi \texttt{Y\_INT} cắt thẳng 16 bit cao nên số âm bị làm tròn xuống lệch 1 đơn vị so với phần nguyên thông thường (ví dụ $-29.618$ thành $-30$).
-  \item Dữ liệu kiểm thử hiện mới là chuỗi xung bậc thang tạo sẵn bằng phần mềm chứ chưa lấy mẫu trực tiếp từ tín hiệu cảm biến hay ADC ngoài thực tế.
+  \item Trong vòng lặp \texttt{while(1)} của \texttt{main.c}, khi gạt công tắc sang hệ số $k$ mới, chương trình mới dừng ở việc xóa mềm IP, cập nhật đèn LED và in thông báo chứ chưa tự chạy lại bảng 20 mẫu trên Terminal để người xem quan sát ngay tốc độ hội tụ thay đổi theo $k$ mới (muốn xem bảng mới cần bấm Run lại khi đã gạt sẵn công tắc).
+  \item Thanh ghi \texttt{Y\_INT} cắt thẳng 16 bit cao của số bù 2 nên các giá trị âm có phần lẻ bị làm tròn xuống lệch 1 đơn vị so với phần nguyên khi tách dấu (ví dụ $-29,618$ trả về $-30$).
+  \item Dữ liệu thử nghiệm hiện vẫn là chuỗi mẫu bậc thang tạo sẵn bằng phần mềm trong \texttt{main.c}, chưa thu tín hiệu tương tự thực tế từ cảm biến hay bộ chuyển đổi ADC bên ngoài.
 \end{itemize}
 
 \subsection{Hướng phát triển}
 
-Nếu tiếp tục mở rộng đề tài, em dự kiến sẽ cải tiến thêm các phần sau:
+Vì toàn hệ thống mới dùng hơn 10\% LUT của chip Artix-7 35T nên còn rất nhiều tài nguyên để tiếp tục mở rộng trong các bài tập lớn tiếp theo:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-  \item Bổ sung cộng hằng số làm tròn \texttt{32'sd32768} ($0.5$) trước khi cắt 16 bit cao ở thanh ghi \texttt{Y\_INT} để làm tròn về số nguyên gần nhất.
-  \item Chỉnh lại phần mềm để mỗi lần gạt công tắc sang $k$ mới sẽ tự động in lại bảng đáp ứng 20 mẫu lên UART, giúp so sánh trực tiếp tốc độ hội tụ giữa các giá trị $k$.
-  \item Kết nối thêm khối XADC có sẵn trên chip Artix-7 để đọc tín hiệu tương tự thực tế từ bên ngoài đưa qua bộ lọc \texttt{iir\_ip}, hoặc mở rộng lõi sang bộ lọc IIR bậc 2 (Biquad).
+  \item Cộng thêm hằng số làm tròn $0,5$ (\texttt{32'sd32768}) trước khi cắt 16 bit cao tại ngõ ra \texttt{Y\_INT} để phần nguyên làm tròn về số gần nhất cho cả miền dương và miền âm.
+  \item Nâng cấp phần mềm Vitis để mỗi khi phát hiện gạt công tắc sang giá trị $k$ mới thì tự động chạy và in lại bảng 20 mẫu lên UART, giúp so sánh trực tiếp đường đáp ứng của $k = 1, 2, 3, 4$ ngay trong một lần chạy.
+  \item Khai báo thêm ràng buộc \texttt{CFGBVS = VCCO} và \texttt{CONFIG\_VOLTAGE = 3.3} trong tệp \texttt{.xdc} để triệt tiêu nốt cảnh báo DRC \texttt{CFGBVS-1} khi xuất bitstream.
+  \item Ghép nối khối \texttt{XADC Wizard} có sẵn trên Artix-7 để lấy mẫu điện áp thực từ cảm biến đưa trực tiếp qua khối lọc \texttt{iir\_ip}, hoặc mở rộng kiến trúc sang bộ lọc IIR bậc 2 (Biquad) giao tiếp \texttt{AXI4-Stream} cho các bài toán xử lý âm thanh và tín hiệu tốc độ cao.
 \end{itemize}
 
 % ==============================================================================
 % TAI LIEU THAM KHAO
 % ==============================================================================
 \clearpage
-\begin{thebibliography}{9}
+\phantomsection
 \addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
 
-\bibitem{oppenheim}
-A. V. Oppenheim and R. W. Schafer, \textit{Discrete-Time Signal Processing}, 3rd ed., Prentice Hall, 2009.
+\bibitem{arty_rm}
+Digilent Inc., \textit{Arty A7 Reference Manual}, Revision E, 2023. Truy cập tại: \url{https://digilent.com/reference/programmable-logic/arty-a7/reference-manual}.
 
-\bibitem{axi_spec}
-ARM Limited, \textit{AMBA AXI and ACE Protocol Specification (AXI3, AXI4, and AXI4-Lite)}, ARM IHI 0022E, 2013.
+\bibitem{ug474}
+AMD Xilinx, \textit{7 Series FPGAs Configurable Logic Block User Guide (UG474)}, v1.8, 2016.
+
+\bibitem{ug906}
+AMD Xilinx, \textit{Vivado Design Suite User Guide: Design Analysis and Closure Techniques (UG906)}, 2025.
 
 \bibitem{ug984}
 AMD Xilinx, \textit{MicroBlaze Processor Reference Guide (UG984)}, v2025.2, 2025.
 
-\bibitem{arty_rm}
-Digilent Inc., \textit{Arty A7 Reference Manual}, Rev. E, 2023.
+\bibitem{axi_spec}
+ARM Limited, \textit{AMBA AXI and ACE Protocol Specification (AXI3, AXI4, and AXI4-Lite)}, ARM IHI 0022E, 2013.
 
 \bibitem{pg144}
 AMD Xilinx, \textit{AXI GPIO v2.0 LogiCORE IP Product Guide (PG144)}, 2022.
 
 \bibitem{pg079}
 AMD Xilinx, \textit{AXI Timer v2.0 LogiCORE IP Product Guide (PG079)}, 2022.
+
+\bibitem{oppenheim}
+A. V. Oppenheim and R. W. Schafer, \textit{Discrete-Time Signal Processing}, 3rd ed., Prentice Hall, 2009.
+
+\bibitem{github_repo}
+Bùi Trung Kiên, \textit{HTN\_cuoiHP\_IIR\_Filter\_IP -- Khối IP Bộ lọc số IIR bậc 1 giao tiếp AXI4-Lite trên Arty A7-35T}, Kho mã nguồn GitHub, 2026. Truy cập tại: \url{https://github.com/BuiKien-3006/HTN_cuoiHP_IIR_Filter_IP}.
 
 \end{thebibliography}
 
