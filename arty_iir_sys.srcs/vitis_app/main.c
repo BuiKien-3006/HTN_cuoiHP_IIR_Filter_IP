@@ -1,15 +1,3 @@
-/*
- * De tai F - Xu ly tin hieu so: Bo loc IIR bac 1 (iir_ip)
- * Phuong trinh sai phan: y[n] = y[n-1] + alpha * (x[n] - y[n-1]), alpha = 2^(-k)
- * Dinh dang diem co dinh trong phan cung: Q16.16 (32-bit signed)
- *
- * Ban do thanh ghi AXI4-Lite cua iir_ip:
- *   0x00 (X_IN)   - Ghi mau tin hieu vao x[n] (16-bit signed), tu dong cap nhat y[n]
- *   0x04 (CTRL_K) - Bit [3:0]: he so dich k (0..15); Bit [4]: xung xoa trang thai y = 0
- *   0x08 (Y_INT)  - Doc phan nguyen cua ngo ra y[n] (sign-extended y_state[31:16])
- *   0x0C (Y_Q16)  - Doc gia tri ngo ra y[n] dang Q16.16 day du 32-bit
- */
-
 #include "xparameters.h"
 #include "xil_printf.h"
 #include "xil_io.h"
