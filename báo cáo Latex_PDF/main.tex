@@ -123,6 +123,8 @@
 \renewcommand{\cftsecpagefont}{\bfseries}
 \setlength{\cftfignumwidth}{1.1cm}
 \setlength{\cfttabnumwidth}{1.1cm}
+\setlength{\cftbeforefigskip}{1pt}
+\setlength{\cftbeforetabskip}{1pt}
 \tocloftpagestyle{fancy}
 
 \newcommand{\newchapter}[1]{\clearpage\section{#1}}
@@ -212,7 +214,7 @@
 \clearpage
 
 \listoffigures
-\vspace{0.8cm}
+\vspace{0.35cm}
 \listoftables
 \clearpage
 
@@ -536,6 +538,15 @@ Khối \texttt{iir\_ip} được tổ chức thành hai tệp Verilog: module đ
 
 Trong khung mẫu AXI4-Lite mặc định của Vivado có sẵn 4 thanh ghi \texttt{slv\_reg0..3} cho phép ghi cả 4 địa chỉ. Tuy nhiên trong thiết kế này hai địa chỉ \texttt{0x08} và \texttt{0x0C} chỉ dùng để đọc trực tiếp ngõ ra bộ lọc \texttt{y\_state}, nên em đã lược bỏ \texttt{slv\_reg2} và \texttt{slv\_reg3} để gọn mã nguồn và tránh dư thừa 64 Flip-Flop không dùng tới. Cơ chế tự tạo xung \texttt{x\_write\_pulse} ngay khi CPU ghi \texttt{0x00} cũng giúp đơn giản hóa phần mềm vì không cần thao tác ghi bit \texttt{START} hay thăm dò cờ \texttt{BUSY}.
 
+Hình~\ref{fig:iir_ip_schematic} cho thấy sơ đồ phân cấp sau tổng hợp bên trong riêng khối \texttt{iir\_ip\_0} (\texttt{inst} bao bọc module lõi \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI\_inst}). Có thể thấy Vivado đã tối ưu gọn đường địa chỉ giải mã về đúng 2 bit chọn 4 thanh ghi và nối thẳng hai đường phản hồi \texttt{s00\_axi\_bresp[1:0]}, \texttt{s00\_axi\_rresp[1:0]} xuống mức 0 (\texttt{OKAY}).
+
+\begin{figure}[H]
+  \centering
+  \safeimage{width=0.96\textwidth}{iir_ip_schematic.png}{Sơ đồ phân cấp sau tổng hợp của khối iir\_ip\_0 trên Vivado 2025.2}
+  \caption{Sơ đồ phân cấp và giao diện AXI4-Lite bên trong khối \texttt{iir\_ip\_0} trên Vivado.}
+  \label{fig:iir_ip_schematic}
+\end{figure}
+
 \subsection{Thiết kế đường dữ liệu 33 bit Q17.16 bên trong lõi \texttt{iir\_ip}}
 
 Bên trong module \texttt{iir\_ip\_slave\_lite\_\allowbreak v1\_0\_S00\_AXI}, lõi lọc nhận trực tiếp mẫu vào từ 16 bit thấp của \texttt{slv\_reg0}, hệ số dịch \texttt{k\_val = slv\_reg1[3:0]} và cờ xóa mềm \texttt{s\_rst = slv\_reg1[4]}. Toàn bộ phép tính số học được tách ra thành mạch tổ hợp 33 bit có dấu độc lập bên ngoài khối đồng bộ:
@@ -659,6 +670,15 @@ Từ tệp \texttt{design\_1\_wrapper.xsa} xuất ra từ Vivado (đã đính k�
   \item \textbf{Định dạng in số dấu phẩy tĩnh Q16.16:} Do hàm \texttt{xil\_printf} chuẩn của Xilinx không hỗ trợ định dạng \texttt{\%f} để tiết kiệm BRAM, em viết hàm \texttt{print\_fixed\_q16()} kiểm tra dấu âm, lấy trị tuyệt đối \texttt{abs\_val}, dịch phải 16 bit lấy phần nguyên và dùng phép tính số nguyên \texttt{((abs\_val \& 0xFFFF) * 1000) {>}{>} 16} để in ra đủ 3 chữ số thập phân.
   \item \textbf{Vòng lặp theo dõi công tắc thời gian thực:} Sau khi in xong bảng 20 mẫu, CPU liên tục quét 4 công tắc \texttt{SW0..SW3} và xuất trực tiếp ra 4 LED \texttt{LD4..LD7}. Mỗi khi phát hiện trạng thái công tắc thay đổi so với trước đó, chương trình cập nhật hệ số $k$ mới xuống thanh ghi \texttt{CTRL\_K} qua \texttt{iir\_reset()} và gửi dòng thông báo lên Serial Terminal.
 \end{enumerate}
+
+Hình~\ref{fig:vitis_build} ghi lại giao diện dự án trên AMD Vitis Unified IDE 2025.2 sau khi đã xử lý lỗi \texttt{Makefile} của driver: cả nền tảng phần cứng \texttt{arty\_iir\_plat} lẫn ứng dụng \texttt{iir\_app} đều biên dịch thành công, tạo ra tệp thực thi \texttt{iir\_app.elf} có tổng kích thước 22\,056 byte (18\,344 byte mã lệnh \texttt{text}, 202 byte \texttt{data} và 3\,510 byte \texttt{bss}), nằm gọn trong 64 KB BRAM nội của MicroBlaze.
+
+\begin{figure}[H]
+  \centering
+  \safeimage{width=0.94\textwidth}{vitis_build.png}{Giao diện biên dịch thành công arty\_iir\_plat và iir\_app trên Vitis Unified IDE 2025.2}
+  \caption{Giao diện dự án và kết quả biên dịch thành công \texttt{iir\_app.elf} trên AMD Vitis 2025.2.}
+  \label{fig:vitis_build}
+\end{figure}
 
 % ==============================================================================
 % CHUONG 4: MO PHONG, TRIEN KHAI VA KET QUA
@@ -861,7 +881,14 @@ Về định thời ở tần số 100 MHz ($T_{\text{clk}} = 10\text{ ns}$), b�
   \label{tab:timing}
 \end{table}
 
-Theo báo cáo công suất sau đi dây (\texttt{design\_1\_wrapper\_power\_routed.rpt}) ở nhiệt độ môi trường $25,0^\circ\text{C}$, tổng công suất tiêu thụ trên chip là \textbf{0,196 W} (196 mW), trong đó công suất tĩnh là 0,062 W (32\%) và công suất động là 0,134 W (68\%, chủ yếu nằm ở khối tạo xung MMCM chiếm 0,106 W; phần logic và tín hiệu chỉ chiếm 0,013 W). Nhiệt độ tiếp giáp ước tính là $25,9^\circ\text{C}$, rất mát so với ngưỡng môi trường tối đa $99,1^\circ\text{C}$. Báo cáo kiểm tra quy tắc thiết kế (DRC) ghi nhận \textbf{0 lỗi}, chỉ còn 2 cảnh báo nhẹ là \texttt{CFGBVS-1} và \texttt{RTSTAT-10}.
+Theo báo cáo công suất sau đi dây (\texttt{design\_1\_wrapper\_power\_routed.rpt}) ở nhiệt độ môi trường $25,0^\circ\text{C}$, tổng công suất tiêu thụ trên chip là \textbf{0,196 W} (196 mW), trong đó công suất tĩnh là 0,062 W (32\%) và công suất động là 0,134 W (68\%, chủ yếu nằm ở khối tạo xung MMCM chiếm 0,106 W; phần logic và tín hiệu chỉ chiếm 0,013 W). Nhiệt độ tiếp giáp ước tính là $25,9^\circ\text{C}$, rất mát so với ngưỡng môi trường tối đa $99,1^\circ\text{C}$ (biên độ nhiệt còn tới $74,1^\circ\text{C}$). Hình~\ref{fig:timing_power} thể hiện trực tiếp bảng tổng hợp Timing và Power sau đặt đi dây trên Vivado 2025.2. Báo cáo kiểm tra quy tắc thiết kế (DRC) ghi nhận \textbf{0 lỗi}, chỉ còn 2 cảnh báo nhẹ là \texttt{CFGBVS-1} và \texttt{RTSTAT-10}.
+
+\begin{figure}[H]
+  \centering
+  \safeimage{width=0.76\textwidth}{timing_power.png}{Bảng tổng hợp Timing (WNS = 2.121 ns, 0 failing) và Power (0.196 W, 25.9 C) trên Vivado 2025.2}
+  \caption{Kết quả tổng hợp định thời (\textit{Timing}) và công suất (\textit{Power}) sau đặt đi dây trên Vivado.}
+  \label{fig:timing_power}
+\end{figure}
 
 \subsection{Tổng hợp kết quả kiểm thử}
 
