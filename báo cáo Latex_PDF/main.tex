@@ -118,8 +118,8 @@
 \renewcommand{\cftsecpagefont}{\bfseries}
 \setlength{\cftfignumwidth}{1.1cm}
 \setlength{\cfttabnumwidth}{1.1cm}
-\setlength{\cftbeforefigskip}{1.5pt}
-\setlength{\cftbeforetabskip}{1.5pt}
+\setlength{\cftbeforefigskip}{0.5pt}
+\setlength{\cftbeforetabskip}{0.5pt}
 \tocloftpagestyle{fancy}
 
 \newcommand{\newchapter}[1]{\clearpage\section{#1}}
@@ -210,7 +210,7 @@
 \clearpage
 
 \listoffigures
-\vspace{0.4cm}
+\vspace{0.2cm}
 \listoftables
 \clearpage
 
@@ -248,7 +248,7 @@ Công thức của bộ lọc IIR bậc 1 trong đề tài có dạng:
   \label{eq:ch1_iir}
 \end{equation}
 
-Nếu tính công thức này trực tiếp bằng kiểu số thực \texttt{float} trên vi xử lý mềm MicroBlaze cấu hình cơ bản (không có khối tính số thực FPU), CPU phải chạy nhiều lệnh phần mềm cho mỗi phép nhân chia nên tốc độ khá chậm. Trong khi đó, vì hệ số lọc chọn ở dạng $\alpha = 2^{-k}$, ta có thể đưa phép lọc xuống phần cứng FPGA dưới dạng một khối IP riêng. Khi đó phép nhân với $\alpha$ biến thành phép dịch phải theo bit, vừa không cần dùng tới khối nhân DSP trên chip, vừa tính xong ngay trong một chu kỳ xung nhịp.
+Nếu chạy phép lọc bằng phần mềm với kiểu số thực \texttt{float} trực tiếp trên vi xử lý mềm MicroBlaze cấu hình cơ bản (không có khối tính số thực FPU), CPU phải tự mô phỏng các phép nhân chia số thực và gánh thêm tải xử lý. Trong khi đó, vì hệ số lọc chọn ở dạng $\alpha = 2^{-k}$, ta có thể đưa phép lọc xuống phần cứng FPGA dưới dạng một khối IP riêng để tách phần tính toán khỏi CPU. Khi đó phép nhân với $\alpha$ biến thành phép dịch phải theo bit, vừa không cần dùng tới khối nhân DSP trên chip, vừa hoàn thành phép tính trong đúng một chu kỳ xung nhịp.
 
 Trong đề tài này, em tự viết lõi bộ lọc IIR bậc 1 bằng Verilog, đóng gói thành khối IP giao tiếp chuẩn AXI4-Lite (\texttt{iir\_ip}), rồi ghép vào hệ thống MicroBlaze trên bo mạch Digilent Arty A7-35T để mô phỏng và chạy kiểm thử thực tế.
 
@@ -313,6 +313,8 @@ Vì toàn bộ mã nguồn đã có trên GitHub nên trong báo cáo này em kh
     \texttt{iir\_ip\_selftest.c} & 47 & Hàm tự kiểm tra xóa mềm, đặt $k = 2$ và kiểm tra mẫu $x = 1000 \to 250$ \\
     \hline
     \texttt{tb\_iir\_ip.v} & 192 & Testbench mô phỏng đọc/ghi AXI4-Lite, kiểm tra 20 mẫu $k = 2$ và xóa mềm sang $k = 3$ \\
+    \hline
+    \texttt{tb\_iir\_noise.v} & 195 & Testbench mô phỏng lọc 120 mẫu sóng sin trộn nhiễu trên Vivado XSim với $k = 2$ và $k = 3$ \\
     \hline
     \texttt{main.c} & 134 & Chương trình C trên MicroBlaze: chạy thử 20 mẫu in qua UART, đo chu kỳ Timer và đọc Switch xuất ra LED \\
     \hline
@@ -403,7 +405,7 @@ Bo mạch Digilent Arty A7-35T~\cite{arty_rm} (Hình~\ref{fig:arty_board}) sử 
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.76\textwidth}{arty_a7_board.jpg}{Bo mạch FPGA Digilent Arty A7-35T sử dụng trong đề tài}
+  \safeimage{width=0.62\textwidth}{arty_a7_board.jpg}{Bo mạch FPGA Digilent Arty A7-35T sử dụng trong đề tài}
   \caption{Bo mạch FPGA Digilent Arty A7-35T với các công tắc gạt, đèn LED và cổng USB-UART.}
   \label{fig:arty_board}
 \end{figure}
@@ -672,6 +674,17 @@ Nhìn trên Hình~\ref{fig:sim_waveform} thấy đường \texttt{rd\_y\_int} b�
   \label{tab:xsim_points}
 \end{table}
 
+Ngoài bài kiểm tra đáp ứng bậc thang, để kiểm chứng rõ hơn khả năng khử nhiễu trên tín hiệu biến thiên liên tục, em viết thêm testbench \texttt{tb\_iir\_noise.v} chạy trên Vivado XSim với 120 mẫu tín hiệu sóng sin (biên độ 800, chu kỳ 60 mẫu) trộn nhiễu tần số cao dao động quanh $\pm 200$. Chuỗi mẫu nhiễu này được đưa trực tiếp qua khối \texttt{iir\_ip} lần lượt ở hai mức $k = 2$ ($\alpha = 0,25$) và $k = 3$ ($\alpha = 0,125$), kết quả ngõ ra thu từ XSim được vẽ lại ở Hình~\ref{fig:sim_noise_filter}.
+
+\begin{figure}[H]
+  \centering
+  \safeimage{width=0.92\textwidth}{sim_noise_filter.png}{Kết quả mô phỏng Vivado XSim lọc tín hiệu sóng sin trộn nhiễu bằng lõi iir\_ip}
+  \caption{Kết quả mô phỏng Vivado XSim lọc tín hiệu sóng sin trộn nhiễu với $k = 2$ và $k = 3$.}
+  \label{fig:sim_noise_filter}
+\end{figure}
+
+Quan sát Hình~\ref{fig:sim_noise_filter} cho thấy tín hiệu sau khi qua khối \texttt{iir\_ip} được làm mượt rõ rệt: độ biến động nhiễu giữa hai mẫu liên tiếp giảm \textbf{75,2\%} khi đặt $k = 2$ và giảm \textbf{82,0\%} khi đặt $k = 3$. Đồ thị cũng thể hiện đúng đặc tính thực tế của bộ lọc IIR bậc 1: mức $k = 2$ bám khá sát biên độ và pha của sóng sin gốc, trong khi $k = 3$ cho đường cong mượt hơn nữa nhưng bị trễ pha và suy giảm nhẹ biên độ đỉnh.
+
 \subsection{Tổng hợp mạch và một số lỗi gặp phải khi triển khai}
 
 Sau khi mô phỏng đạt, em chạy tổng hợp, đặt đi dây và tạo tệp bitstream \texttt{design\_1\_wrapper.bit} trên Vivado 2025.2 rồi xuất tệp \texttt{.xsa} sang Vitis. Trong lúc làm thực tế có ba vướng mắc chính mà em gặp phải và đã xử lý xong:
@@ -693,8 +706,8 @@ Hình~\ref{fig:uart_test_k2} và Hình~\ref{fig:uart_sw_update} là ảnh chụp
 
 \begin{figure}[H]
   \centering
-  \safeimage{width=0.78\textwidth}{uart_sw_update.jpg}{Nhật ký cập nhật hệ số k = 2 và k = 3 thời gian thực trên COM20}
-  \caption{Thông báo cập nhật hệ số $k$ trên Terminal khi gạt công tắc trên kit.}
+  \safeimage{width=0.76\textwidth}{uart_sw_update.jpg}{Nhật ký cập nhật hệ số k = 2 và k = 3 thời gian thực trên COM20}
+  \caption{Dòng thông báo cập nhật hệ số $k$ trên Terminal ngay khi gạt công tắc trên kit.}
   \label{fig:uart_sw_update}
 \end{figure}
 
@@ -812,18 +825,20 @@ Sau thời gian thực hiện đề tài, em đã hoàn thành các nội dung �
 
 Khi chạy thử trên bo mạch thực tế, bài làm vẫn còn một vài hạn chế nhỏ:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
+  \item Trong chương trình trên kit, em mới dùng AXI Timer đo số chu kỳ giao tiếp bus AXI với khối \texttt{iir\_ip} (144--145 chu kỳ), chưa đo riêng số chu kỳ thực hiện phép tính \texttt{float} trên CPU để có con số so sánh trực tiếp tỷ lệ tăng tốc giữa phần cứng và phần mềm.
   \item Trong vòng lặp \texttt{while(1)} của \texttt{main.c}, khi gạt công tắc đổi sang hệ số $k$ mới thì chương trình mới cập nhật đèn LED, xóa mềm IP và báo lên Terminal chứ chưa tự động chạy in lại bảng 20 mẫu mới để nhìn trực tiếp sự khác nhau giữa các mức $k$.
   \item Ngõ ra phần nguyên \texttt{Y\_INT} cắt thẳng 16 bit cao của số bù 2 nên các giá trị âm có phần lẻ bị làm tròn xuống lệch 1 đơn vị so với khi tách phần nguyên và phần lẻ.
-  \item Dữ liệu đưa vào kiểm thử hiện vẫn là chuỗi mẫu bậc thang tạo sẵn trong chương trình C, chưa nối cảm biến hay bộ chuyển đổi ADC thật bên ngoài.
+  \item Phần chạy thử trên bo mạch hiện mới kiểm tra với chuỗi mẫu bậc thang tạo sẵn trong C (bài lọc sóng sin trộn nhiễu mới thực hiện ở mức mô phỏng XSim), chưa nối cảm biến hay tín hiệu tương tự thực tế từ bên ngoài.
 \end{itemize}
 
 \subsection{Hướng phát triển}
 
 Từ nền tảng hiện có, nếu có thêm thời gian em có thể mở rộng thêm một số ý sau:
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
+  \item Bổ sung phép đo Timer cho riêng đoạn tính \texttt{float} trên MicroBlaze (không dùng FPU) để đối chiếu định lượng tốc độ giữa khối IP phần cứng và lọc phần mềm.
   \item Cộng thêm $0,5$ trước khi cắt 16 bit cao cho thanh ghi \texttt{Y\_INT} để giá trị phần nguyên được làm tròn gần nhất cho cả số dương và số âm.
   \item Chỉnh lại \texttt{main.c} để mỗi lần gạt công tắc sang giá trị $k$ mới thì tự chạy và in lại bảng 20 mẫu lên UART, giúp quan sát ngay độ nhanh chậm của bộ lọc.
-  \item Kết nối thêm cảm biến hoặc biến trở bên ngoài qua ngõ vào tương tự của kit Arty A7-35T để thử lọc tín hiệu thực tế thay vì chuỗi mẫu tạo sẵn.
+  \item Kết nối thêm cảm biến hoặc biến trở bên ngoài qua ngõ vào tương tự của kit Arty A7-35T để thử lọc tín hiệu thực tế.
 \end{itemize}
 
 % ==============================================================================
